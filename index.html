@@ -1124,6 +1124,30 @@ footer .brand-ic{width:18px;height:18px}
   #myCourseGrid .ccard .thumb{height:150px}
 }
 
+
+/* ===== Mobile card tables + team perms (2026-12-05) ===== */
+@media(max-width:640px){
+ table.routine,table.routine tbody{display:block;width:100%}
+ table.routine thead{display:none}
+ table.routine tr{display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#FFFEFA}
+ table.routine tr.today{background:#FFF4E0}
+ table.routine td{display:block;border:none;padding:2px 0}
+ table.routine td.rc-day{font-weight:700;font-size:1.02rem}
+ table.routine td.rc-time::before{content:"সময়: ";color:var(--muted);font-weight:600}
+ table.routine td.rc-cls::before{content:"ক্লাস: ";color:var(--muted);font-weight:600}
+ table.routine td.rc-topic::before{content:"বিষয়: ";color:var(--muted);font-weight:600}
+ table.routine td.rc-join{margin-top:10px}
+ table.routine td.rc-join .btn{width:100%}
+ table.merit,table.merit tbody{display:block;width:100%}
+ table.merit tr{display:block;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+ table.merit tr:first-child{display:none}
+ table.merit td{display:block;border:none;padding:2px 0}
+ table.merit td::before{content:attr(data-label)": ";font-weight:700;color:var(--muted)}
+ table.merit tr.me{background:#FDF3E3}
+ .inst-table{font-size:.86rem}
+}
+.perm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:6px}
+.perm-grid label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#FFFEFA;font-weight:600;font-size:.92rem}
 </style>
 </head>
 <body>
@@ -1582,13 +1606,7 @@ footer .brand-ic{width:18px;height:18px}
   <h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Admin প্যানেল</h3>
   <p style="color:var(--muted);font-size:.92rem">PIN দিন</p>
   <input type="password" id="pinInput" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter')checkPin()">
-  <label style="display:block;text-align:left;font-weight:700;margin:12px 0 6px">আপনার রোল বেছে নিন</label>
-  <select id="roleSelect" style="width:100%;padding:11px;border:2px solid var(--line);border-radius:12px">
-    <option value="super"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg> Super Admin — স্যার (সবকিছু)</option>
-    <option value="teacher"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Teacher — শুধু কোর্স/ভিডিও/রুটিন</option>
-    <option value="support"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 0 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/></svg> Support — ভর্তি/অর্ডার/রিভিউ/FAQ</option>
-  </select>
-  <p style="color:var(--muted);font-size:.85rem;margin-top:8px">প্রতিটি রোলের জন্য আলাদা পারমিশন প্রযোজ্য — যার যেটুকু দরকার শুধু সেটুকুই দেখবেন।</p>
+  <p style="color:var(--muted);font-size:.9rem;margin-top:4px">নিজের PIN দিন — ওনার (স্যার) PIN অথবা টিম অ্যাকাউন্টের PIN। যার যেটুকু পারমিশন, শুধু সেটুকুই দেখবেন।</p>
   <button class="btn btn-red btn-block" onclick="checkPin()">ঢুকুন</button>
   <p class="err" id="pinErr">ভুল PIN, আবার চেষ্টা করুন</p>
   <button class="admin-link" style="margin-top:12px;color:var(--muted)" onclick="closeModal('pinModal')">বন্ধ করুন</button>
@@ -1618,6 +1636,7 @@ footer .brand-ic{width:18px;height:18px}
     <button data-tab="notices" onclick="showTab('notices')">নোটিশ বোর্ড</button>
     <button data-tab="orders" onclick="showTab('orders')">ভর্তি / অর্ডার</button>
     <button data-tab="backup" onclick="showTab('backup')">ব্যাকআপ</button>
+    <button data-tab="team" onclick="showTab('team')">টিম ও অ্যাকাউন্ট</button>
   </div>
   <div class="admin-body">
     <div class="note"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 1 0 7.5 11.5c.8.8 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg> এখানে যা বদলাবেন তা <b>এই ব্রাউজারেই</b> সেভ থাকে। সবার জন্য স্থায়ী করতে ব্যাকআপ ফাইলটি Sakib-কে পাঠান — তিনি সাইটে বসিয়ে দেবেন। ছবি/ভিডিও ফাইল সরাসরি দিলেও তা এই ব্রাউজারেই থাকে; স্থায়ী করতে লিংক ব্যবহার করুন বা Sakib-কে পাঠান।</div>
@@ -1798,6 +1817,20 @@ footer .brand-ic{width:18px;height:18px}
       </div>
       <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg> সব ফ্রি ক্লাস</h3><div id="adminFcList"></div></div>
       <div class="apanel"><h3>ফলাফল ও মেধা তালিকা (সব পরীক্ষা)</h3><div id="adminMeritList"></div></div>
+      <div class="apanel"><h3 id="qzFormTitle">MCQ ডেমো কুইজের প্রশ্ন যোগ করুন</h3>
+        <div class="aform">
+          <div class="full"><label>প্রশ্ন *</label><input id="qzQ" placeholder="প্রশ্ন লিখুন"></div>
+          <div><label>অপশন ১</label><input id="qzO1"></div>
+          <div><label>অপশন ২</label><input id="qzO2"></div>
+          <div><label>অপশন ৩</label><input id="qzO3"></div>
+          <div><label>অপশন ৪</label><input id="qzO4"></div>
+          <div><label>সঠিক উত্তর</label><select id="qzAns"><option value="0">অপশন ১</option><option value="1">অপশন ২</option><option value="2">অপশন ৩</option><option value="3">অপশন ৪</option></select></div>
+          <div class="full"><label>ব্যাখ্যা</label><textarea id="qzWhy" placeholder="কেন এই উত্তর সঠিক"></textarea></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveQuizQ()">সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetQuizForm()">নতুন প্রশ্ন</button></div>
+      </div>
+      <div class="apanel"><h3>কুইজের প্রশ্নের তালিকা</h3><div id="adminQuizList"></div></div>
+
     </div>
 
 
@@ -1968,6 +2001,27 @@ footer .brand-ic{width:18px;height:18px}
       <div class="apanel"><h3>সব নোটিশ</h3><div id="adminNoticeList"></div></div>
     </div>
 
+    <div id="tab-team" style="display:none">
+      <div class="apanel"><h3 id="tmFormTitle">নতুন টিম অ্যাকাউন্ট যোগ করুন</h3>
+        <p class="note">ওনার (স্যার) এখান থেকে টিমের সদস্যদের আলাদা অ্যাকাউন্ট দেবেন। প্রত্যেকে নিজের PIN দিয়ে ঢুকবে এবং শুধু তার পারমিশনের ট্যাবগুলোই দেখবে। <b>সতর্কতা:</b> এটি স্ট্যাটিক সাইট — অ্যাকাউন্ট এই ব্রাউজারেই থাকে; আসল সার্ভার সংস্করণে অ্যাকাউন্ট সার্ভারে থাকবে। ব্যাকআপ ফাইলে অ্যাকাউন্টও যায় — ফাইলটি গোপন রাখুন।</p>
+        <div class="aform">
+          <div><label>নাম *</label><input id="tmName" placeholder="যেমন: রফিক স্যার"></div>
+          <div><label>ইমেইল / মোবাইল</label><input id="tmContact" placeholder="যোগাযোগের তথ্য"></div>
+          <div><label>PIN (লগইনের জন্য) *</label><input id="tmPin" placeholder="যেমন: 1234"></div>
+          <div><label>লেভেল</label><select id="tmLevel" onchange="onTeamLevel()"><option value="super">Super Admin — সবকিছু</option><option value="teacher" selected>Teacher — কোর্স/ভিডিও/পরীক্ষা</option><option value="support">Support — অর্ডার/রিভিউ/FAQ</option><option value="custom">Custom — নিজে বেছে দিন</option></select></div>
+          <div class="full"><label>পারমিশন (কোন কোন ট্যাব দেখতে পাবে)</label><div class="perm-grid" id="tmPerms"></div><p style="color:var(--muted);font-size:.85rem;margin-top:6px">লেভেল বাছলে সেই লেভেলের ট্যাবগুলো টিক হয়ে যাবে। Custom বাছলে নিজে টিক দিয়ে ঠিক করুন কতটুকু এবিলিটি দেবেন।</p></div>
+          <label class="chk"><input type="checkbox" id="tmEnabled" checked> অ্যাকাউন্ট চালু</label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-green btn-sm" onclick="saveTeam()">সেভ করুন</button><button class="btn btn-outline btn-sm" onclick="resetTeamForm()">নতুন ফর্ম</button></div>
+      </div>
+      <div class="apanel"><h3>টিম অ্যাকাউন্টের তালিকা</h3><div id="adminTeamList"></div></div>
+      <div class="apanel"><h3>আমার PIN বদলান</h3>
+        <p id="tmMyInfo" style="color:var(--muted);margin-bottom:10px"></p>
+        <div class="aform"><div><label>নতুন PIN</label><input id="tmMyPin" placeholder="কমপক্ষে ৪ সংখ্যা"></div></div>
+        <button class="btn btn-green btn-sm" style="margin-top:12px" onclick="changeMyPin()">PIN বদলান</button>
+      </div>
+    </div>
+
     <div id="tab-backup" style="display:none">
       <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg> ব্যাকআপ ও রিস্টোর</h3>
         <p style="color:var(--muted);margin-bottom:14px">সব কোর্স, কারিকুলাম, রুটিন, রিভিউ ও সেটিংস একটা ফাইলে ডাউনলোড করে রাখুন। সবার জন্য স্থায়ী করতে এই ফাইল Sakib-কে পাঠান।</p>
@@ -2112,6 +2166,7 @@ function defaults(){
       {id:"nt1",title:"স্বাগতম!",text:"Mission ঢাবি ওয়েবসাইটে স্বাগতম। সাপ্তাহিক রুটিন অনুযায়ী লাইভ ক্লাসে যোগ দিন।",date:"",pinned:true,createdAt:0}
     ],
     attempts:[],
+    team:[],
     schedule:[
       {id:"s1",day:"শনিবার",time:"রাত ৮টা",cls:"HSC English লাইভ ক্লাস",topic:"Completing Sentence",join:""},
       {id:"s2",day:"সোমবার",time:"রাত ৮টা",cls:"HSC English লাইভ ক্লাস",topic:"Right Form of Verb",join:""},
@@ -2183,7 +2238,7 @@ if(!DB||!DB.courses||!DB.settings){
     if(old.settings) Object.keys(DB.settings).forEach(k=>{ if(old.settings[k]!==undefined) DB.settings[k]=old.settings[k]; });
   }
 }
-try{ const d=defaults(); ["categories","schedule","videos","reviews","results","faqs","notes","exams","freeClasses","quiz","teachers"].forEach(k=>{ if(!Array.isArray(DB[k])) DB[k]=d[k]; }); Object.keys(d.settings).forEach(k=>{ if(DB.settings[k]===undefined) DB.settings[k]=d.settings[k]; }); DB.courses.forEach(c=>{ if(!Array.isArray(c.modules)) c.modules=sampleModules(c.name||"কোর্স"); if(c.categoryId===undefined) c.categoryId="cat-hsc1"; if(!Array.isArray(c.plans)) c.plans=[{label:"পুরো কোর্স",price:c.price||0,oldPrice:c.oldPrice||0,access:c.access||c.per||""}]; if(!Array.isArray(c.addons)) c.addons=[]; if(!Array.isArray(c.syllabus)) c.syllabus=[]; if(c.access===undefined) c.access=c.per||""; }); if(DB.v!==3){ const ids=new Set(DB.courses.map(c=>c.id)); d.courses.forEach(dc=>{ if(!ids.has(dc.id)) DB.courses.push(dc); }); const cids=new Set(DB.categories.map(c=>c.id)); d.categories.forEach(dc=>{ if(!cids.has(dc.id)) DB.categories.push(dc); }); DB.v=3; save(); } }catch(e){}
+try{ const d=defaults(); ["categories","schedule","videos","reviews","results","faqs","notes","exams","freeClasses","quiz","teachers","team"].forEach(k=>{ if(!Array.isArray(DB[k])) DB[k]=d[k]; }); Object.keys(d.settings).forEach(k=>{ if(DB.settings[k]===undefined) DB.settings[k]=d.settings[k]; }); DB.courses.forEach(c=>{ if(!Array.isArray(c.modules)) c.modules=sampleModules(c.name||"কোর্স"); if(c.categoryId===undefined) c.categoryId="cat-hsc1"; if(!Array.isArray(c.plans)) c.plans=[{label:"পুরো কোর্স",price:c.price||0,oldPrice:c.oldPrice||0,access:c.access||c.per||""}]; if(!Array.isArray(c.addons)) c.addons=[]; if(!Array.isArray(c.syllabus)) c.syllabus=[]; if(c.access===undefined) c.access=c.per||""; }); if(DB.v!==3){ const ids=new Set(DB.courses.map(c=>c.id)); d.courses.forEach(dc=>{ if(!ids.has(dc.id)) DB.courses.push(dc); }); const cids=new Set(DB.categories.map(c=>c.id)); d.categories.forEach(dc=>{ if(!cids.has(dc.id)) DB.categories.push(dc); }); DB.v=3; save(); } }catch(e){}
 try{
   if((DB.v||0)<4){
     const d4=defaults(); const dmap={}; d4.courses.forEach(dc=>dmap[dc.id]=dc);
@@ -2256,6 +2311,7 @@ try{
   }
 }catch(e){}
 
+try{ if((DB.v||0)<10){ if(!Array.isArray(DB.team)) DB.team=[]; DB.v=10; save(); } }catch(e){}
 function save(){ localStorage.setItem(LS,JSON.stringify(DB)); }
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); }
 function waNum(){ return "880"+String(DB.settings.whatsapp||"").replace(/\D/g,"").replace(/^880/,"").replace(/^0/,""); }
@@ -2555,7 +2611,7 @@ function renderDetail(){
         <h3 style="margin-bottom:12px">সিলেবাস</h3>
         ${(c.syllabus&&c.syllabus.length)?`<div class="module open"><button onclick="this.parentElement.classList.toggle('open')"><span>${esc(c.name)} — সিলেবাস</span><span>${ic('chevron-down')}</span></button><div class="mbody">${c.syllabus.map(s=>`<div class="topic">• ${esc(s)}</div>`).join("")}</div></div>`:'<div class="empty-note">সিলেবাস শীঘ্রই যোগ হবে</div>'}
         <h3 style="margin:20px 0 10px">সাপ্তাহিক ক্লাস রুটিন</h3>
-        <div style="overflow-x:auto"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th></tr></thead><tbody>${(DB.schedule||[]).map(r=>`<tr><td>${esc(r.day)}</td><td>${esc(r.time)}</td><td>${esc(r.cls)}</td><td>${esc(r.topic)}</td></tr>`).join("")||'<tr><td colspan="4">রুটিন শীঘ্রই যোগ হবে</td></tr>'}</tbody></table></div>
+        <div style="overflow-x:auto"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th></tr></thead><tbody>${(DB.schedule||[]).map(r=>`<tr><td class="rc-day">${esc(r.day)}</td><td class="rc-time">${esc(r.time)}</td><td class="rc-cls">${esc(r.cls)}</td><td class="rc-topic">${esc(r.topic)}</td></tr>`).join("")||'<tr><td colspan="4">রুটিন শীঘ্রই যোগ হবে</td></tr>'}</tbody></table></div>
         <h3 style="margin:20px 0 10px">এই কোর্সের নোট ও শিট</h3>
         ${(DB.notes||[]).filter(n=>n.courseId===c.id).map(n=>`<div class="aitem"><div class="row"><b>${ic('file-text')} ${esc(n.title)} ${n.free?'<span class="badge badge-green">ফ্রি</span>':'<span class="badge badge-gold">প্রিমিয়াম</span>'}</b>${(n.free||enrolled)?(cleanUrl(n.url)?`<a class="mini edit" style="text-decoration:none" href="${esc(cleanUrl(n.url))}" target="_blank" rel="noopener">ডাউনলোড</a>`:`<button class="mini" disabled style="opacity:.6">শীঘ্রই যোগ হবে</button>`):`<button class="mini" onclick="buyCourse('${c.id}')">${ic('lock')} ভর্তি হোন</button>`}</div></div>`).join("")||'<p style="color:var(--muted)">এই কোর্সের শিট শীঘ্রই যোগ হবে</p>'}
       </div>
@@ -2855,7 +2911,7 @@ function renderRoutineInto(bodyId,titleId){
   const order={"শনিবার":0,"রবিবার":1,"সোমবার":2,"মঙ্গলবার":3,"বুধবার":4,"বৃহস্পতিবার":5,"শুক্রবার":6};
   const rows=[...DB.schedule].sort((a,b)=>(order[a.day]??9)-(order[b.day]??9));
   const joinBase=DB.settings.liveJoin||DB.settings.facebook;
-  document.getElementById(bodyId).innerHTML=rows.length?rows.map(r=>`<tr class="${r.day===today?"today":""}"><td>${esc(r.day)}${r.day===today?'<span class="today-tag">আজ</span>':""}</td><td>${esc(r.time)}</td><td>${esc(r.cls)}</td><td>${esc(r.topic)}</td><td><a class="btn btn-red btn-sm" href="${esc(r.join||joinBase)}" target="_blank" rel="noopener">জয়েন</a></td></tr>`).join(""):`<tr><td colspan="5" style="text-align:center;color:var(--muted)">রুটিন শীঘ্রই যোগ হবে</td></tr>`;
+  document.getElementById(bodyId).innerHTML=rows.length?rows.map(r=>`<tr class="${r.day===today?"today":""}"><td class="rc-day">${esc(r.day)}${r.day===today?'<span class="today-tag">আজ</span>':""}</td><td class="rc-time">${esc(r.time)}</td><td class="rc-cls">${esc(r.cls)}</td><td class="rc-topic">${esc(r.topic)}</td><td class="rc-join"><a class="btn btn-red btn-sm" href="${esc(r.join||joinBase)}" target="_blank" rel="noopener">জয়েন</a></td></tr>`).join(""):`<tr><td colspan="5" style="text-align:center;color:var(--muted)">রুটিন শীঘ্রই যোগ হবে</td></tr>`;
   const t=rows.find(r=>r.day===today);
   document.getElementById(titleId).textContent=t?("আজকের ক্লাস: "+t.cls+" — "+t.topic+" ("+t.time+")"):"আজকের ফ্রি লাইভ ক্লাস";
 }
@@ -3022,24 +3078,78 @@ window.delPrevQ=function(id){ askConfirm("এই প্রশ্নটি মু
 /* ===== Admin: PIN / tabs ===== */
 window.openPin=function(){ $("#pinErr").style.display="none"; $("#pinInput").value=""; openModal("pinModal"); setTimeout(()=>$("#pinInput").focus(),150); };
 let adminRole="super";
-const ROLE_TABS={super:["courses","categories","teachers","curriculum","schedule","videos","reviews","faqs","settings","notes","exams","written","qa","notices","practice","prevq","orders","backup"],teacher:["courses","teachers","curriculum","schedule","videos","notes","exams","written","qa","notices","practice","prevq"],support:["orders","reviews","faqs","notices","backup"]};
-const ROLE_NAMES={super:" Super Admin (স্যার)",teacher:" Teacher",support:" Support"};
+let adminPerms=null; /* null = role preset; array = custom account perms */
+let adminAccount=null; /* null = owner (settings.pin); object = team account */
+const ALL_TABS=[{id:"courses",label:"কোর্স"},{id:"categories",label:"ক্যাটাগরি"},{id:"teachers",label:"শিক্ষকগণ"},{id:"curriculum",label:"কারিকুলাম (ভিডিও)"},{id:"schedule",label:"রুটিন"},{id:"videos",label:"ফ্রি ভিডিও"},{id:"reviews",label:"রিভিউ ও রেজাল্ট"},{id:"faqs",label:"জিজ্ঞাসা (FAQ)"},{id:"settings",label:"সেটিংস ও পেমেন্ট"},{id:"notes",label:"নোট ও শিট"},{id:"practice",label:"প্র্যাকটিস ব্যাংক"},{id:"prevq",label:"বিগত বছরের প্রশ্ন"},{id:"exams",label:"পরীক্ষা ও ফ্রি ক্লাস"},{id:"written",label:"লিখিত পরীক্ষা ও হোমওয়ার্ক"},{id:"qa",label:"শিক্ষার্থীদের প্রশ্ন"},{id:"notices",label:"নোটিশ বোর্ড"},{id:"orders",label:"ভর্তি / অর্ডার"},{id:"backup",label:"ব্যাকআপ"},{id:"team",label:"টিম ও অ্যাকাউন্ট"}];
+const ROLE_TABS={super:["courses","categories","teachers","curriculum","schedule","videos","reviews","faqs","settings","notes","exams","written","qa","notices","practice","prevq","orders","backup","team"],teacher:["courses","teachers","curriculum","schedule","videos","notes","exams","written","qa","notices","practice","prevq"],support:["orders","reviews","faqs","notices","backup"]};
+const ROLE_NAMES={super:"Super Admin (স্যার)",teacher:"Teacher",support:"Support",custom:"Custom"};
+function teamAccounts(){ return Array.isArray(DB.team)?DB.team:[]; }
+function allowedTabs(){ return adminPerms||ROLE_TABS[adminRole]||ROLE_TABS.super; }
 window.checkPin=function(){
-  if($("#pinInput").value===String(DB.settings.pin||"2026")){ adminRole=($("#roleSelect")&&$("#roleSelect").value)||"super"; try{localStorage.setItem("md_role",adminRole);}catch(e){} closeModal("pinModal"); openAdmin(); }
-  else $("#pinErr").style.display="block";
+  const pin=$("#pinInput").value;
+  if(pin===String(DB.settings.pin||"2026")){ adminRole="super"; adminPerms=null; adminAccount=null; closeModal("pinModal"); openAdmin(); return; }
+  const acc=teamAccounts().find(a=>a.enabled!==false&&String(a.pin)===pin);
+  if(acc){ adminAccount=acc; adminRole=acc.level||"custom"; adminPerms=(acc.level==="custom"&&Array.isArray(acc.perms))?acc.perms.slice():null; closeModal("pinModal"); openAdmin(); return; }
+  $("#pinErr").style.display="block";
 };
 function applyRole(){
-  const allowed=ROLE_TABS[adminRole]||ROLE_TABS.super;
+  const allowed=allowedTabs();
   $$("#adminTabs button").forEach(b=>{ b.style.display=allowed.includes(b.dataset.tab)?"":"none"; });
-  const rb=$("#roleBadge"); if(rb) rb.textContent=ROLE_NAMES[adminRole]||adminRole;
+  const rb=$("#roleBadge"); if(rb) rb.textContent=adminAccount?(adminAccount.name+" — "+(ROLE_NAMES[adminRole]||adminRole)):(ROLE_NAMES[adminRole]||adminRole);
   const first=allowed[0]||"courses"; showTab(first);
 }
 window.applyRole=applyRole;
+/* ===== Admin: team accounts ===== */
+let editTeamId=null;
+function permChecksHtml(selected){
+  const sel=selected||[];
+  return ALL_TABS.map(t=>`<label><input type="checkbox" class="tm-perm" value="${t.id}" ${sel.includes(t.id)?"checked":""}> ${esc(t.label)}</label>`).join("");
+}
+function renderPermGrid(){
+  const box=$("#tmPerms"); if(!box) return;
+  const lvl=$("#tmLevel")?$("#tmLevel").value:"custom";
+  const cur=$$(".tm-perm").filter(c=>c.checked).map(c=>c.value);
+  const base=lvl==="custom"?(cur.length?cur:ROLE_TABS.teacher):(ROLE_TABS[lvl]||[]);
+  box.innerHTML=permChecksHtml(base);
+}
+window.onTeamLevel=function(){ renderPermGrid(); };
+function renderTeamAdmin(){
+  const box=$("#adminTeamList"); if(!box) return;
+  renderPermGrid();
+  const me=$("#tmMyInfo"); if(me) me.textContent=adminAccount?("আপনি লগইন করেছেন: "+adminAccount.name+" ("+(ROLE_NAMES[adminRole]||adminRole)+")"):"আপনি লগইন করেছেন: ওনার — Super Admin (স্যার)";
+  box.innerHTML=teamAccounts().map(a=>`<div class="aitem"><div class="row"><b>${esc(a.name)} ${a.enabled===false?'<span class="hidden-tag">বন্ধ</span>':""}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${esc(a.contact||"")} · লেভেল: ${esc(ROLE_NAMES[a.level]||a.level)} · পারমিশন: ${a.level==="custom"?en2bn((a.perms||[]).length)+"টি ট্যাব":en2bn((ROLE_TABS[a.level]||[]).length)+"টি ট্যাব"}</span></b><button class="mini edit" onclick="editTeam('${a.id}')">এডিট</button><button class="mini hide" onclick="toggleTeam('${a.id}')">${a.enabled===false?"চালু করুন":"বন্ধ করুন"}</button><button class="mini del" onclick="delTeam('${a.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">এখনো কোনো টিম অ্যাকাউন্ট নেই — উপরের ফর্ম থেকে যোগ করুন</p>';
+}
+window.renderTeamAdmin=renderTeamAdmin;
+window.saveTeam=function(){
+  const name=$("#tmName").value.trim(); const pin=$("#tmPin").value.trim(); const level=$("#tmLevel").value;
+  if(!name){ toast("নাম দিন"); return; }
+  if(!editTeamId&&pin.length<4){ toast("PIN কমপক্ষে ৪ সংখ্যার দিন"); return; }
+  if(pin&&pin===String(DB.settings.pin||"2026")){ toast("এই PIN ওনারের — অন্য PIN দিন"); return; }
+  const dup=teamAccounts().find(a=>a.id!==editTeamId&&pin&&String(a.pin)===pin);
+  if(dup){ toast("এই PIN অন্য অ্যাকাউন্টে আছে — অন্য PIN দিন"); return; }
+  const perms=level==="custom"?$$(".tm-perm").filter(c=>c.checked).map(c=>c.value):[];
+  if(level==="custom"&&!perms.length){ toast("কমপক্ষে একটি পারমিশন টিক দিন"); return; }
+  if(!Array.isArray(DB.team)) DB.team=[];
+  if(editTeamId){ const a=DB.team.find(x=>x.id===editTeamId); if(a){ a.name=name; a.contact=$("#tmContact").value.trim(); if(pin) a.pin=pin; a.level=level; a.perms=perms; a.enabled=$("#tmEnabled").checked; } }
+  else DB.team.push({id:uid(),name,contact:$("#tmContact").value.trim(),pin,level,perms,enabled:$("#tmEnabled").checked,createdAt:Date.now()});
+  save(); resetTeamForm(); renderTeamAdmin(); toast("টিম অ্যাকাউন্ট সেভ হয়েছে");
+};
+window.editTeam=function(id){ const a=teamAccounts().find(x=>x.id===id); if(!a) return; editTeamId=id; $("#tmFormTitle").textContent="টিম অ্যাকাউন্ট এডিট করুন"; $("#tmName").value=a.name||""; $("#tmContact").value=a.contact||""; $("#tmPin").value=""; $("#tmPin").placeholder="খালি রাখলে আগের PIN-ই থাকবে"; $("#tmLevel").value=a.level||"custom"; $("#tmEnabled").checked=a.enabled!==false; $("#tmPerms").innerHTML=permChecksHtml(a.level==="custom"?(a.perms||[]):(ROLE_TABS[a.level]||[])); window.scrollTo({top:0,behavior:"smooth"}); };
+window.resetTeamForm=function(){ editTeamId=null; $("#tmFormTitle").textContent="নতুন টিম অ্যাকাউন্ট যোগ করুন"; $("#tmName").value=""; $("#tmContact").value=""; $("#tmPin").value=""; $("#tmPin").placeholder="যেমন: 1234"; $("#tmLevel").value="teacher"; $("#tmEnabled").checked=true; renderPermGrid(); };
+window.toggleTeam=function(id){ const a=teamAccounts().find(x=>x.id===id); if(!a) return; a.enabled=a.enabled===false?true:false; save(); renderTeamAdmin(); toast(a.enabled?"অ্যাকাউন্ট চালু হয়েছে":"অ্যাকাউন্ট বন্ধ করা হয়েছে"); };
+window.delTeam=function(id){ askConfirm("এই টিম অ্যাকাউন্টটি মুছে ফেলবেন?",()=>{ DB.team=teamAccounts().filter(x=>x.id!==id); save(); renderTeamAdmin(); toast("মুছে ফেলা হয়েছে"); }); };
+window.changeMyPin=function(){
+  const np=$("#tmMyPin").value.trim();
+  if(np.length<4){ toast("নতুন PIN কমপক্ষে ৪ সংখ্যার দিন"); return; }
+  if(adminAccount){ if(np===String(DB.settings.pin||"2026")){ toast("এই PIN ওনারের — অন্য PIN দিন"); return; } const dup=teamAccounts().find(a=>a.id!==adminAccount.id&&String(a.pin)===np); if(dup){ toast("এই PIN অন্য অ্যাকাউন্টে আছে"); return; } adminAccount.pin=np; }
+  else { const dup=teamAccounts().find(a=>String(a.pin)===np); if(dup){ toast("এই PIN টিম অ্যাকাউন্টে আছে — অন্য PIN দিন"); return; } DB.settings.pin=np; }
+  save(); $("#tmMyPin").value=""; toast("আপনার PIN বদলে গেছে");
+};
 function openAdmin(){ $("#adminPanel").classList.add("open"); document.body.style.overflow="hidden"; renderAdmin(); applyRole(); }
 window.closeAdmin=function(){ $("#adminPanel").classList.remove("open"); document.body.style.overflow=""; };
 window.showTab=function(t){
   $$("#adminTabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
-  ["courses","categories","teachers","curriculum","schedule","videos","reviews","faqs","settings","notes","exams","written","qa","notices","practice","prevq","orders","backup"].forEach(x=>$("#tab-"+x).style.display=x===t?"":"none");
+  ["courses","categories","teachers","curriculum","schedule","videos","reviews","faqs","settings","notes","exams","written","qa","notices","practice","prevq","orders","backup","team"].forEach(x=>{ const el=$("#tab-"+x); if(el) el.style.display=x===t?"":"none"; });
   if(t==="settings") fillSettings();
   if(t==="curriculum") renderCurriculumAdmin();
   if(t==="practice") renderPracticeAdmin();
@@ -3047,6 +3157,8 @@ window.showTab=function(t){
   if(t==="written") renderWrittenAdmin();
   if(t==="qa") renderQaAdmin();
   if(t==="notices") renderNoticeAdmin();
+  if(t==="team") renderTeamAdmin();
+  if(t==="exams") renderQuizAdmin();
 };
 function imgFileToData(input,cb){ const f=input.files&&input.files[0]; if(!f){ cb(""); return; } const r=new FileReader(); r.onload=()=>cb(r.result); r.onerror=()=>cb(""); r.readAsDataURL(f); }
 
@@ -3395,6 +3507,27 @@ window.importBackup=function(input){
 };
 window.resetAll=function(){ askConfirm("সব ডাটা মুছে প্রাথমিক ডাটায় ফিরবেন?",()=>{ DB=defaults(); save(); renderAll(); renderAdmin(); toast("প্রাথমিক ডাটায় ফিরে গেছে"); }); };
 
+
+/* ===== Admin: demo quiz questions ===== */
+let editQuizIdx=-1;
+function renderQuizAdmin(){
+  const box=$("#adminQuizList"); if(!box) return;
+  box.innerHTML=(DB.quiz||[]).map((q,i)=>`<div class="aitem"><div class="row"><b>${en2bn(i+1)}. ${esc(q.q)}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">সঠিক: ${esc((q.opts||[])[q.ans]||"")}</span></b><button class="mini edit" onclick="editQuizQ(${i})">এডিট</button><button class="mini del" onclick="delQuizQ(${i})">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">কোনো প্রশ্ন নেই</p>';
+}
+window.renderQuizAdmin=renderQuizAdmin;
+window.saveQuizQ=function(){
+  const q=$("#qzQ").value.trim(); if(!q){ toast("প্রশ্ন লিখুন"); return; }
+  const opts=[$("#qzO1").value.trim(),$("#qzO2").value.trim(),$("#qzO3").value.trim(),$("#qzO4").value.trim()];
+  if(opts.some(o=>!o)){ toast("৪টি অপশনই লিখুন"); return; }
+  const obj={q,opts,ans:Number($("#qzAns").value||0),why:$("#qzWhy").value.trim()};
+  if(!Array.isArray(DB.quiz)) DB.quiz=[];
+  if(editQuizIdx>=0) DB.quiz[editQuizIdx]=obj; else DB.quiz.push(obj);
+  save(); resetQuizForm(); renderQuizAdmin(); toast("প্রশ্ন সেভ হয়েছে");
+};
+window.editQuizQ=function(i){ const q=(DB.quiz||[])[i]; if(!q) return; editQuizIdx=i; $("#qzFormTitle").textContent="কুইজের প্রশ্ন এডিট করুন"; $("#qzQ").value=q.q||""; $("#qzO1").value=(q.opts||[])[0]||""; $("#qzO2").value=(q.opts||[])[1]||""; $("#qzO3").value=(q.opts||[])[2]||""; $("#qzO4").value=(q.opts||[])[3]||""; $("#qzAns").value=String(q.ans||0); $("#qzWhy").value=q.why||""; };
+window.resetQuizForm=function(){ editQuizIdx=-1; $("#qzFormTitle").textContent="MCQ ডেমো কুইজের প্রশ্ন যোগ করুন"; ["qzQ","qzO1","qzO2","qzO3","qzO4","qzWhy"].forEach(i=>$("#"+i).value=""); $("#qzAns").value="0"; };
+window.delQuizQ=function(i){ askConfirm("এই প্রশ্নটি মুছে ফেলবেন?",()=>{ DB.quiz=(DB.quiz||[]).filter((_,x)=>x!==i); save(); renderQuizAdmin(); toast("মুছে ফেলা হয়েছে"); }); };
+
 /* ===== Admin: lists ===== */
 function renderAdmin(){
   const _ol=$("#adminOrderList"); if(_ol){ const buys=getPurchases(); _ol.innerHTML=buys.length?buys.slice().reverse().map(b=>{ const _due=Number(b.due||0); return `<div class="aitem"><div class="row"><b>${esc(b.orderId)} — ${esc(b.name)}<br><span style="color:var(--muted);font-weight:500;font-size:.88rem">${esc(b.courseName)}${b.plan?" · "+esc(b.plan):""} · মোট ${taka(b.total)}${_due>0?` · পরিশোধ ${taka(b.paid||0)} · <span style="color:var(--red);font-weight:700">বকেয়া ${taka(_due)}</span>`:""} · ${ic('smartphone')} ${esc(b.mobile)}</span></b><span style="display:flex;gap:8px;flex-wrap:wrap">${_due>0?`<button class="mini" style="background:#E5F4EE;color:#0B4A35" onclick="markInstPaid('${esc(b.orderId)}')">${ic('wallet')} কিস্তি পরিশোধ</button>`:""}<a class="mini edit" style="text-decoration:none" href="${waLink("আসসালামু আলাইকুম "+b.name+", আপনার ভর্তি ("+b.orderId+") সম্পর্কে জানতে চাই।")}" target="_blank" rel="noopener">WhatsApp</a></span></div></div>`; }).join(""):'<p style="color:var(--muted)">এখনো কোনো ভর্তি/অর্ডার নেই (কোর্স কিনলে এখানে দেখাবে)</p>'; }
@@ -3424,6 +3557,8 @@ function renderAdmin(){
   renderPlatformAdmin();
   renderCurriculumAdmin();
   renderMeritAdmin();
+  renderTeamAdmin();
+  renderQuizAdmin();
 }
 
 
@@ -3715,7 +3850,7 @@ function meritHtml(limit){
   const sess=getSession();
   return titles.map(t=>{
     const rows=groups[t].slice().sort((a,b)=>Number(b.score)-Number(a.score)).slice(0,limit||10);
-    return `<h4 style="margin:16px 0 8px">${ic('trophy')} ${esc(t)}</h4><div style="overflow-x:auto"><table class="merit"><tr><th>অবস্থান</th><th>শিক্ষার্থী</th><th>স্কোর</th></tr>${rows.map((a,i)=>`<tr class="${sess&&a.mobile===sess.mobile?"me":""}"><td>${en2bn(i+1)}</td><td>${esc(a.name)}${sess&&a.mobile===sess.mobile?" (আপনি)":""}</td><td>${en2bn(a.score)} / ${en2bn(a.total)}</td></tr>`).join("")}</table></div>`;
+    return `<h4 style="margin:16px 0 8px">${ic('trophy')} ${esc(t)}</h4><div style="overflow-x:auto"><table class="merit"><tr><th>অবস্থান</th><th>শিক্ষার্থী</th><th>স্কোর</th></tr>${rows.map((a,i)=>`<tr class="${sess&&a.mobile===sess.mobile?"me":""}"><td data-label="অবস্থান">${en2bn(i+1)}</td><td data-label="শিক্ষার্থী">${esc(a.name)}${sess&&a.mobile===sess.mobile?" (আপনি)":""}</td><td data-label="স্কোর">${en2bn(a.score)} / ${en2bn(a.total)}</td></tr>`).join("")}</table></div>`;
   }).join("");
 }
 function renderReport(){
@@ -3740,7 +3875,7 @@ function renderReport(){
   <h4 style="margin:18px 0 10px">কোর্সের অগ্রগতি</h4>
   ${myCourses.length?myCourses.map(c=>{ const p=courseProgress(c); return `<div style="margin-bottom:12px"><b>${esc(c.name)}</b> <span style="color:var(--muted)">— ${en2bn(p.done)}/${en2bn(p.total)}টি ক্লাস (${en2bn(p.pct)}%)</span><div class="prog-bar"><div class="prog-fill" style="width:${p.pct}%"></div></div></div>`; }).join(""):'<p style="color:var(--muted)">এখনো কোনো কোর্স কেনা হয়নি।</p>'}
   <h4 style="margin:18px 0 10px">সাম্প্রতিক ফলাফল</h4>
-  ${mine.length?`<div style="overflow-x:auto"><table class="merit"><tr><th>পরীক্ষা</th><th>স্কোর</th><th>শতাংশ</th></tr>${mine.slice().reverse().slice(0,8).map(a=>`<tr><td>${esc(a.title)}</td><td>${en2bn(a.score)} / ${en2bn(a.total)}</td><td>${en2bn(a.total?Math.round(Number(a.score)/Number(a.total)*100):0)}%</td></tr>`).join("")}</table></div>`:'<p style="color:var(--muted)">এখনো কোনো পরীক্ষা দেননি — মক টেস্ট থেকে শুরু করুন।</p>'}
+  ${mine.length?`<div style="overflow-x:auto"><table class="merit"><tr><th>পরীক্ষা</th><th>স্কোর</th><th>শতাংশ</th></tr>${mine.slice().reverse().slice(0,8).map(a=>`<tr><td data-label="পরীক্ষা">${esc(a.title)}</td><td data-label="স্কোর">${en2bn(a.score)} / ${en2bn(a.total)}</td><td data-label="শতাংশ">${en2bn(a.total?Math.round(Number(a.score)/Number(a.total)*100):0)}%</td></tr>`).join("")}</table></div>`:'<p style="color:var(--muted)">এখনো কোনো পরীক্ষা দেননি — মক টেস্ট থেকে শুরু করুন।</p>'}
   ${writtenMine.length?`<h4 style="margin:18px 0 10px">লিখিত পরীক্ষার নম্বর</h4>`+writtenMine.map(x=>{ const w=writtenExams().find(y=>y.id===x.examId); return `<div class="notice-item"><b>${esc(w?w.title:"লিখিত পরীক্ষা")}</b> — নম্বর: <b>${en2bn(x.gotMarks)} / ${en2bn(w?w.marks||0:0)}</b>${x.feedback?`<p style="margin-top:4px;color:var(--muted)">${esc(x.feedback)}</p>`:""}</div>`; }).join(""):""}
   <h4 style="margin:18px 0 4px">মেধা তালিকা</h4>
   ${meritHtml(10)}
