@@ -1159,6 +1159,31 @@ footer .brand-ic{width:18px;height:18px}
 #videoModal h3{padding-right:44px}
 .fb-embed-wrap .fb-fallback{position:absolute;inset:0;overflow-y:auto;background:#1B2430;z-index:2}
 @media(max-width:640px){#videoModal{padding:12px}#videoModal .sheet{padding:14px;border-radius:18px}}
+/* Watch view (YouTube-style dedicated page) */
+.watch-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;animation:watchIn .35s ease both}
+@keyframes watchIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.watch-main{min-width:0}
+.watch-player{max-width:980px;margin:0 auto}
+.watch-player .vwrap{border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(27,36,48,.18)}
+.watch-ph{border-radius:16px}
+.watch-title{margin:16px 0 4px;font-size:1.35rem;line-height:1.35}
+.watch-meta{color:var(--muted);margin:0 0 12px}
+.watch-prog{display:flex;align-items:center;gap:10px;margin:10px 0 14px}
+.watch-prog-bar{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.watch-prog-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:99px;transition:width .4s ease}
+.watch-prog-txt{font-size:.85rem;color:var(--muted);white-space:nowrap}
+.watch-nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:14px}
+.watch-side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;max-height:78vh;overflow:auto}
+.watch-side h3{margin:0 0 10px;font-size:1.02rem;display:flex;align-items:center;gap:8px}
+.watch-pl{display:flex;flex-direction:column;gap:8px}
+.watch-pl-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;font:inherit;color:var(--ink)}
+.watch-pl-item:hover{border-color:var(--gold)}
+.watch-pl-item.on{border-color:var(--red);background:var(--red-soft);box-shadow:0 0 0 1px var(--red) inset}
+.watch-pl-thumb{width:84px;height:48px;object-fit:cover;border-radius:8px;flex:none;background:#111}
+.watch-pl-noimg{display:flex;align-items:center;justify-content:center;color:#fff}
+.watch-pl-t{flex:1;min-width:0;font-size:.9rem;line-height:1.35}
+.watch-pl-ic{flex:none;color:var(--red)}
+@media(max-width:900px){.watch-grid{grid-template-columns:1fr}.watch-side{max-height:none}}
 
 .lec-thumb{width:76px;height:44px;object-fit:cover;border-radius:8px;flex:none;background:#111}
 .vthumb{position:relative;cursor:pointer;border-radius:14px;overflow:hidden;background:#111}
@@ -1356,6 +1381,11 @@ footer .brand-ic{width:18px;height:18px}
 </section>
 </main>
 
+<!-- WATCH -->
+<main class="view" id="view-watch">
+<section class="sec" style="min-height:70vh;padding-top:28px"><div class="wrap"><div id="watchWrap"></div></div></section>
+</main>
+
 <!-- BOOKS LIST -->
 <main class="view" id="view-books">
 <section class="sec" style="min-height:70vh">
@@ -1481,6 +1511,7 @@ footer .brand-ic{width:18px;height:18px}
 <section class="sec" style="min-height:70vh"><div class="wrap">
   <div class="sec-head"><span class="kicker">পরীক্ষা</span><h2>মডেল টেস্ট ও MCQ প্র্যাকটিস</h2><p>আসন্ন মডেল টেস্টের সময়সূচি আর ছোট্ট MCQ প্র্যাকটিস</p></div>
   <div class="exam-grid" id="examGrid" style="margin-bottom:28px"></div>
+  <div class="panel" style="max-width:760px;margin:0 auto 18px"><h3 style="margin-bottom:10px">পাবলিক এক্সাম — সবার জন্য</h3><p style="color:var(--muted)">লগইন ছাড়াই সবাই দিতে পারবেন — অধ্যায় বেছে পরীক্ষা শুরু করুন।</p><div id="pubExamWrap" style="margin-top:12px"></div></div>
   <div class="panel" style="max-width:760px;margin:0 auto"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> MCQ প্র্যাকটিস</h3><p style="color:var(--muted)">সঠিক উত্তরে ক্লিক করুন — সাথে সাথে ফলাফল দেখাবে।</p><div id="quizWrap" style="margin-top:14px"></div></div>
   <div class="panel" style="max-width:760px;margin:18px auto 0"><h3 style="margin-bottom:10px">অধ্যায়ভিত্তিক প্র্যাকটিস ব্যাংক</h3><p style="color:var(--muted)">অধ্যায় বেছে যত খুশি প্র্যাকটিস করুন — প্রতিটি উত্তরে সাথে সাথে ব্যাখ্যা পাবেন।</p><div class="chip-row" id="prChips"></div><div id="prWrap"></div></div>
 </div></section>
@@ -1952,6 +1983,7 @@ footer .brand-ic{width:18px;height:18px}
           <div><label>কোর্স</label><select id="pbCourse"></select></div>
           <div><label>নেগেটিভ মার্ক (ভুলে কাটা)</label><input id="pbNegMark" type="number" step="0.25" placeholder="0.25"></div>
           <label class="chk"><input type="checkbox" id="pbNeg"> নেগেটিভ মার্কিং চালু</label>
+          <label class="chk"><input type="checkbox" id="pbPublic"> পাবলিক এক্সাম (সবার জন্য খোলা)</label>
         </div>
         <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
           <button class="btn btn-green btn-sm" onclick="saveBank()">ব্যাংক সেভ করুন</button>
@@ -2287,12 +2319,12 @@ function defaults(){
       {q:"He has been reading ___ 2019.",opts:["for","from","since","at"],ans:2,why:"নির্দিষ্ট সময় থেকে বোঝাতে since ব্যবহৃত হয়।"}
     ],
     practiceBanks:[
-      {id:"pb1",chapter:"Grammar — Right Form of Verb",courseId:"hsc-eng-2nd",neg:false,negMark:0.25,questions:[
+      {id:"pb1",public:true,chapter:"Grammar — Right Form of Verb",courseId:"hsc-eng-2nd",neg:false,negMark:0.25,questions:[
         {q:"He ___ to school every day.",opts:["go","goes","going","gone"],ans:1,why:"He/She/It-এর পরে verb-এর সাথে s/es যোগ হয় — goes।"},
         {q:"They ___ playing football now.",opts:["is","am","are","be"],ans:2,why:"They-এর সাথে are বসে।"},
         {q:"She has ___ her homework.",opts:["finish","finished","finishing","finishes"],ans:1,why:"has-এর পরে verb-এর past participle — finished।"}
       ]},
-      {id:"pb2",chapter:"Vocabulary — Synonym ও Antonym",courseId:"du-humanities",neg:true,negMark:0.25,questions:[
+      {id:"pb2",public:true,chapter:"Vocabulary — Synonym ও Antonym",courseId:"du-humanities",neg:true,negMark:0.25,questions:[
         {q:"Synonym of 'Rapid' is —",opts:["Slow","Fast","Weak","Late"],ans:1,why:"Rapid মানে দ্রুত — Fast।"},
         {q:"Antonym of 'Ancient' is —",opts:["Old","Modern","Antique","Past"],ans:1,why:"Ancient-এর বিপরীত Modern।"}
       ]}
@@ -2501,6 +2533,12 @@ try{
     DB.v=13; save();
   }
 }catch(e){}
+try{
+  if((DB.v||0)<14){
+    (DB.practiceBanks||[]).forEach(b=>{ if(b.public===undefined&&(b.id==="pb1"||b.id==="pb2")) b.public=true; });
+    DB.v=14; save();
+  }
+}catch(e){}
 function save(){ localStorage.setItem(LS,JSON.stringify(DB)); }
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); }
 function waNum(){ return "880"+String(DB.settings.whatsapp||"").replace(/\D/g,"").replace(/^880/,"").replace(/^0/,""); }
@@ -2524,6 +2562,8 @@ document.addEventListener("click",e=>{ if(!e.target.closest(".dd")) closeDD(); }
 let currentView="home", activeCat="all", detailId=null, detailTab="overview", checkoutId=null, appliedCoupon=null, selectedPlan=0, selectedAddons=new Set();
 let payMode="full";
 function go(view,anchor){
+  if(currentView==="watch"&&view!=="watch"){ stopPlayerWatch(); revokeBlob(); const _w=$("#watchWrap"); if(_w) _w.innerHTML=""; watchCtx=null; }
+  if(view==="watch"&&!($("#watchWrap")&&$("#watchWrap").innerHTML.trim())) view="home";
   currentView=view;
   $$(".view").forEach(v=>v.classList.remove("on"));
   const el=$("#view-"+view); if(el) el.classList.add("on");
@@ -2531,7 +2571,7 @@ function go(view,anchor){
   if(view==="courses") renderCourseList();
   if(view==="mycourses"){ renderMyCourses(); renderDash(); lanternInit(); }
   if(view==="downloads") renderNotes();
-  if(view==="exam"){ renderExams(); renderQuiz(); renderPractice(); }
+  if(view==="exam"){ renderExams(); renderQuiz(); renderPractice(); renderPublicExams(); }
   if(view==="freebook") renderFreeBook();
   if(view==="books") renderBooks();
   if(anchor){ setTimeout(()=>{ const a=document.getElementById(anchor); if(a) a.scrollIntoView({behavior:"smooth"}); },60); }
@@ -2863,46 +2903,67 @@ window.shareCourse=function(id){
   else if(navigator.clipboard){ navigator.clipboard.writeText(text+""+url).then(()=>toast("লিংক কপি হয়েছে")); }
   else toast(url);
 };
-window.openLecture=function(courseId,lecId){
+function flatLectures(c){ const out=[]; (c.modules||[]).forEach(m=>(m.topics||[]).forEach(t=>(t.lectures||[]).forEach(l=>out.push({l,m,t})))); return out; }
+function courseProgressPct(courseId){ const c=DB.courses.find(x=>x.id===courseId); if(!c) return 0; const all=flatLectures(c); if(!all.length) return 0; const done=myProg(courseId).done||[]; return Math.round(all.filter(x=>done.includes(x.l.id)).length/all.length*100); }
+let watchCtx=null;
+window.openLecture=function(courseId,lecId){ renderWatch(courseId,lecId); };
+function renderWatch(courseId,lecId){
   const c=DB.courses.find(x=>x.id===courseId); if(!c) return;
-  let lec=null; (c.modules||[]).forEach(m=>(m.topics||[]).forEach(t=>(t.lectures||[]).forEach(l=>{ if(l.id===lecId) lec=l; })));
-  if(!lec) return;
+  const flat=flatLectures(c); const idx=flat.findIndex(x=>x.l.id===lecId); if(idx<0) return;
+  const lec=flat[idx].l; const enrolled=isEnrolled(courseId);
+  watchCtx={courseId,lecId};
+  stopPlayerWatch(); revokeBlob();
+  const playable=(lec.free||enrolled)&&!dripLocked(lec);
+  if(getSession()&&playable){ const _p=myProg(courseId); _p.last=lecId; _p.lastAt=Date.now(); saveMyProg(courseId,_p); }
+  const t=teacherById(c.teacherId); const tName=t?t.name:"Mohammad Sakib Uddin";
+  const pct=courseProgressPct(courseId);
+  const doneArr=myProg(courseId).done||[];
+  const prev=flat[idx-1], next=flat[idx+1];
+  let playerHtml="";
   if(dripLocked(lec)){
-    $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${ic('clock')} এই ক্লাসটি এখনো খোলেনি</h3><p style="color:var(--muted);margin-bottom:16px">"${esc(lec.title)}" ক্লাসটি খুলবে <b>${esc(fmtDateBn(lec.unlockDate))}</b> তারিখে। ওই দিন থেকে দেখতে পারবেন।</p><button class="btn btn-red btn-block" onclick="closeModal('videoModal')">ঠিক আছে</button>`;
-    openModal("videoModal");
-    return;
+    playerHtml=`<div class="vplaceholder watch-ph"><div style="font-size:2.4rem">${ic('clock')}</div><p><b>এই ক্লাসটি এখনো খোলেনি</b></p><p style="color:var(--muted)">"${esc(lec.title)}" ক্লাসটি খুলবে <b>${esc(fmtDateBn(lec.unlockDate))}</b> তারিখে। ওই দিন থেকে দেখতে পারবেন।</p></div>`;
+  } else if(!lec.free&&!enrolled){
+    playerHtml=`<div class="vplaceholder watch-ph"><div style="font-size:2.4rem">${ic('lock')}</div><p><b>প্রিমিয়াম লেকচার</b></p><p style="color:var(--muted)">এই লেকচারটি শুধু ভর্তি শিক্ষার্থীদের জন্য। কোর্সে ভর্তি হলে সব লেকচার খুলে যাবে।</p><button class="btn btn-red" onclick="buyCourse('${courseId}')">কোর্সে ভর্তি হোন</button></div>`;
+  } else if(lec.fileId){
+    playerHtml=`<div class="vplaceholder watch-ph" id="watchFilePh"><p><b>ভিডিও লোড হচ্ছে...</b></p></div>`;
+  } else {
+    const vurl=cleanUrl(lec.url);
+    playerHtml=vurl?videoEmbed(vurl,lec.source,{thumb:cleanThumbFor(lec)}):`<div class="vplaceholder watch-ph"><div style="font-size:2.4rem">${ic('video')}</div><p><b>ভিডিও শীঘ্রই যোগ হবে</b></p><p style="color:var(--muted)">স্যার শীঘ্রই এই ক্লাসের ভিডিও যোগ করবেন। আপডেট পেতে Facebook পেজটি ফলো করে রাখুন।</p></div>`;
   }
-  if(!lec.free&&!isEnrolled(courseId)){
-    $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${ic('lock')} প্রিমিয়াম লেকচার</h3><p style="color:var(--muted);margin-bottom:16px">এই লেকচারটি শুধু ভর্তি শিক্ষার্থীদের জন্য। কোর্সে ভর্তি হলে সব লেকচার খুলে যাবে।</p><button class="btn btn-red btn-block" onclick="closeModal('videoModal');buyCourse('${courseId}')">কোর্সে ভর্তি হোন</button>`;
-    openModal("videoModal");
-    return;
-  }
-  if(getSession()){ const _p=myProg(courseId); _p.last=lecId; _p.lastAt=Date.now(); saveMyProg(courseId,_p); }
-  if(lec.fileId){
-    $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${esc(lec.title)}</h3><div class="vplaceholder"><p><b>ভিডিও লোড হচ্ছে...</b></p></div>`;
-    openModal("videoModal");
+  const _doneNow=doneArr.includes(lecId);
+  const pl=flat.map(x=>{ const l=x.l; const open=l.free||enrolled; const drip=dripLocked(l); const dn=doneArr.includes(l.id); const cur=l.id===lecId;
+    return `<button class="watch-pl-item ${cur?"on":""}" onclick="openLecture('${courseId}','${l.id}')">${cleanThumbFor(l)?`<img class="watch-pl-thumb" src="${esc(cleanThumbFor(l))}" alt="" loading="lazy">`:`<span class="watch-pl-thumb watch-pl-noimg">${ic('video')}</span>`}<span class="watch-pl-t">${esc(l.title)}${l.dur?` <span class="badge badge-gold">${esc(l.dur)}</span>`:""}${drip?` <span class="badge badge-gold">খুলবে: ${esc(fmtDateBn(l.unlockDate))}</span>`:""}</span><span class="watch-pl-ic">${dn?ic("check-circle"):(drip?ic("clock"):(open?ic("play"):ic("lock")))}</span></button>`; }).join("");
+  $("#watchWrap").innerHTML=`
+  <button class="btn btn-outline btn-sm" onclick="openDetail('${courseId}')" style="margin-bottom:16px">${ic('arrow-left')} কোর্সে ফিরুন</button>
+  <div class="watch-grid">
+    <div class="watch-main">
+      <div class="watch-player">${playerHtml}</div>
+      <h2 class="watch-title">${esc(lec.title)}</h2>
+      <p class="watch-meta">${esc(c.name)} · ${esc(tName)}${lec.dur?` · ${esc(lec.dur)}`:""}</p>
+      <div class="watch-prog"><div class="watch-prog-bar"><span style="width:${pct}%"></span></div><span class="watch-prog-txt">কোর্সের অগ্রগতি: ${en2bn(pct)}%</span></div>
+      ${playable?speedRowHtml():""}
+      <div class="watch-nav">
+        <button class="btn btn-outline btn-sm" ${prev?`onclick="openLecture('${courseId}','${prev.l.id}')"`:"disabled"}>${ic('arrow-left')} আগের ক্লাস</button>
+        ${getSession()&&playable?`<button class="btn ${_doneNow?"btn-outline":"btn-green"} btn-sm" onclick="toggleLectureDone('${courseId}','${lecId}');renderWatch('${courseId}','${lecId}')">${_doneNow?"শেষ করা বাতিল করুন":"এই ক্লাস শেষ করেছি"}</button>`:""}
+        <button class="btn btn-outline btn-sm" ${next?`onclick="openLecture('${courseId}','${next.l.id}')"`:"disabled"}>পরের ক্লাস ${ic('arrow-right')}</button>
+      </div>
+    </div>
+    <aside class="watch-side"><h3>${ic('layers')} কোর্সের ক্লাসসমূহ</h3><div class="watch-pl">${pl}</div></aside>
+  </div>`;
+  go("watch");
+  setupFbFallbacks($("#watchWrap"));
+  if(lec.fileId&&playable){
     idbGet(lec.fileId).then(blob=>{
+      const ph=$("#watchFilePh"); if(!ph||!watchCtx||watchCtx.lecId!==lecId) return;
       if(blob){ revokeBlob(); _blobUrl=URL.createObjectURL(blob);
-        $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${esc(lec.title)}</h3><div class="vwrap" style="border-radius:14px;overflow:hidden"><video class="vplayer" controls playsinline src="${_blobUrl}"></video></div><p style="color:var(--muted);font-size:.88rem;margin-top:10px">আপলোড করা ভিডিও — ওয়েবসাইটের ভিতরেই চলছে।</p>${speedRowHtml()}`;
+        ph.outerHTML=`<div class="vwrap" style="border-radius:14px;overflow:hidden"><video class="vplayer" controls playsinline src="${_blobUrl}"></video></div><p style="color:var(--muted);font-size:.88rem;margin-top:10px">আপলোড করা ভিডিও — ওয়েবসাইটের ভিতরেই চলছে।</p>`;
         setupPlayer(courseId,lecId);
       } else {
-        $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${esc(lec.title)}</h3><div class="vplaceholder"><div style="font-size:2.4rem">${ic('video')}</div><p><b>ভিডিও ফাইলটি এই ব্রাউজারে নেই</b></p><p style="color:var(--muted)">Admin যে ব্রাউজারে ভিডিওটি আপলোড করেছেন, সেখানেই এটি চলবে। সার্ভার সংস্করণে সবার জন্য চলবে।</p></div>`;
+        ph.innerHTML=`<div style="font-size:2.4rem">${ic('video')}</div><p><b>ভিডিও ফাইলটি এই ব্রাউজারে নেই</b></p><p style="color:var(--muted)">Admin যে ব্রাউজারে ভিডিওটি আপলোড করেছেন, সেখানেই এটি চলবে। সার্ভার সংস্করণে সবার জন্য চলবে।</p>`;
       }
     }).catch(()=>{});
-    return;
-  }
-  const vurl=cleanUrl(lec.url);
-  if(!vurl){
-    $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${esc(lec.title)}</h3><div class="vplaceholder"><div style="font-size:2.4rem">${ic('video')}</div><p><b>ভিডিও শীঘ্রই যোগ হবে</b></p><p style="color:var(--muted)">স্যার শীঘ্রই এই ক্লাসের ভিডিও যোগ করবেন। আপডেট পেতে Facebook পেজটি ফলো করে রাখুন।</p></div>`;
-    openModal("videoModal");
-    return;
-  }
-  const _doneNow=(myProg(courseId).done||[]).includes(lecId);
-  $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${esc(lec.title)}</h3>${videoEmbed(vurl,lec.source,{thumb:cleanThumbFor(lec)})}<p style="color:var(--muted);font-size:.88rem;margin-top:10px">ভিডিওটি ওয়েবসাইটের ভিতরেই চলছে।</p>${speedRowHtml()}${getSession()?`<button class="btn ${_doneNow?"btn-outline":"btn-green"} btn-block" style="margin-top:12px" onclick="toggleLectureDone('${courseId}','${lecId}');closeModal('videoModal')">${_doneNow?"শেষ করা বাতিল করুন":"এই ক্লাস শেষ করেছি"}</button>`:""}`;
-  openModal("videoModal");
-  setupFbFallbacks($("#videoModalBody"));
-  setupPlayer(courseId,lecId);
-};
+  } else if(playable){ setupPlayer(courseId,lecId); }
+}
 
 /* ===== Purchase flow ===== */
 window.buyCourse=function(id){
@@ -3172,7 +3233,24 @@ function videoEmbed(url,source,opts){
   if(id) return `<div class="vwrap" style="border-radius:14px;overflow:hidden"><iframe id="ytPlayer" src="https://www.youtube-nocookie.com/embed/${id}?enablejsapi=1&rel=0" allowfullscreen loading="lazy" title="ভিডিও"></iframe></div>`;
   return `<div class="vwrap" style="border-radius:14px;overflow:hidden"><a class="vlink" href="${esc(u)}" target="_blank" rel="noopener"><span class="play">${ic('play')}</span><span>ভিডিও দেখুন</span></a></div>`;
 }
-window.openVideo=function(url,title,thumb){ if(!thumb){ const _v=(DB.videos||[]).find(x=>x.url===url); if(_v) thumb=cleanThumbFor(_v); else if(DB.settings&&DB.settings.latestLive&&DB.settings.latestLive.url===url) thumb=cleanThumbFor(DB.settings.latestLive); } $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${esc(title||"ভিডিও")}</h3>${videoEmbed(url,"auto",{thumb:thumb||""})}`; openModal("videoModal"); setupFbFallbacks($("#videoModalBody")); };
+function renderWatchFree(url,title,thumb){
+  watchCtx=null; stopPlayerWatch(); revokeBlob();
+  const vids=(DB.videos||[]);
+  const pl=vids.map(v=>`<button class="watch-pl-item ${v.url===url?"on":""}" onclick="openVideoById('${esc(v.id)}')">${cleanThumbFor(v)?`<img class="watch-pl-thumb" src="${esc(cleanThumbFor(v))}" alt="" loading="lazy">`:`<span class="watch-pl-thumb watch-pl-noimg">${ic('video')}</span>`}<span class="watch-pl-t">${esc(v.title)}${v.dur?` <span class="badge badge-gold">${esc(v.dur)}</span>`:""}</span><span class="watch-pl-ic">${ic("play")}</span></button>`).join("");
+  $("#watchWrap").innerHTML=`
+  <button class="btn btn-outline btn-sm" onclick="go('home')" style="margin-bottom:16px">${ic('arrow-left')} হোমে ফিরুন</button>
+  <div class="watch-grid">
+    <div class="watch-main">
+      <div class="watch-player">${videoEmbed(url,"auto",{thumb:thumb||""})}</div>
+      <h2 class="watch-title">${esc(title||"ভিডিও")}</h2>
+      <p class="watch-meta">Mission ঢাবি · Mohammad Sakib Uddin</p>
+    </div>
+    ${pl?`<aside class="watch-side"><h3>${ic('layers')} আরও ফ্রি ক্লাস</h3><div class="watch-pl">${pl}</div></aside>`:""}
+  </div>`;
+  go("watch");
+  setupFbFallbacks($("#watchWrap"));
+}
+window.openVideo=function(url,title,thumb){ if(!thumb){ const _v=(DB.videos||[]).find(x=>x.url===url); if(_v) thumb=cleanThumbFor(_v); else if(DB.settings&&DB.settings.latestLive&&DB.settings.latestLive.url===url) thumb=cleanThumbFor(DB.settings.latestLive); } renderWatchFree(url,title,thumb||""); };
 window.openVideoById=function(id){ const v=(DB.videos||[]).find(x=>x.id===id); if(v) openVideo(v.url,v.title,cleanThumbFor(v)); };
 function renderVideosInto(wrapId,gridId){
   const list=DB.videos||[];
@@ -3401,14 +3479,16 @@ function renderPrevQ(){
     return `<div class="review"><span class="badge badge-red">${esc(p.board||"")}</span> <span class="badge badge-dark">${esc(p.year||"")}</span>${p.free?` <span class="badge badge-gold">ফ্রি</span>`:""}<h3 style="margin:10px 0 4px">${esc(p.title||"")}</h3><p style="color:var(--muted)">${esc(p.subject||"")}${p.chapter?" · "+esc(p.chapter):""}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${locked?`<button class="btn btn-outline btn-sm" onclick="toast('দেখতে প্রথমে লগইন করুন');go('login')">${ic('lock')} লগইন করুন</button>`:(p.url?`<a class="btn btn-outline btn-sm" href="${esc(cleanUrl(p.url))}" target="_blank" rel="noopener">${ic('file-text')} প্রশ্ন দেখুন</a>`:`<button class="btn btn-outline btn-sm" disabled>প্রশ্ন শীঘ্রই যোগ হবে</button>`)}${p.solveUrl?`<button class="btn btn-green btn-sm" onclick="openPrevSolve('${esc(cleanUrl(p.solveUrl))}','${esc(p.title||"সলভ ক্লাস")}')">${ic('play')} সলভ ক্লাস</button>`:""}</div></div>`;
   }).join("")||'<p style="color:var(--muted)">এই বছরের প্রশ্ন শীঘ্রই যোগ হবে।</p>';
 }
-window.openPrevSolve=function(url,title){
-  $("#videoModalBody").innerHTML=`<h3 style="margin-bottom:12px">${esc(title)}</h3>${videoEmbed(url)}`; setupFbFallbacks($("#videoModalBody"));
-  openModal("videoModal");
-};
+window.openPrevSolve=function(url,title){ renderWatchFree(url,title,""); };
 
 /* ===== Practice MCQ Bank (chapter-wise, instant feedback) ===== */
 let prState=null;
 function practiceBanks(){ return Array.isArray(DB.practiceBanks)?DB.practiceBanks:[]; }
+function renderPublicExams(){
+  const box=$("#pubExamWrap"); if(!box) return;
+  const pubs=practiceBanks().filter(b=>b.public&&(b.questions||[]).length);
+  box.innerHTML=pubs.length?pubs.map(b=>{ const cn=b.courseId?((DB.courses.find(c=>c.id===b.courseId)||{}).name||""):""; return `<div class="rec-item"><span>${ic("file-text")}</span><span class="rt"><b>${esc(b.chapter)}</b><br><span style="color:var(--muted);font-size:.85rem">${en2bn((b.questions||[]).length)}টি প্রশ্ন${cn?" · "+esc(cn):""}${b.neg?" · নেগেটিভ মার্কিং":""}</span></span><button class="btn btn-green btn-sm" onclick="startPractice('${b.id}');document.getElementById('prWrap').scrollIntoView({behavior:'smooth'})">${ic('play')} পরীক্ষা দিন</button></div>`; }).join(""):'<p style="color:var(--muted)">শীঘ্রই পাবলিক এক্সাম যোগ হবে।</p>';
+}
 function renderPractice(){
   const chips=$("#prChips"), wrap=$("#prWrap"); if(!chips||!wrap) return;
   const banks=practiceBanks().filter(b=>(b.questions||[]).length);
@@ -3454,7 +3534,7 @@ function renderPracticeAdmin(){
   if(sel) sel.innerHTML=practiceBanks().map(b=>`<option value="${b.id}">${esc(b.chapter)}</option>`).join("");
   if(sel&&curSel) sel.value=curSel;
   const list=$("#adminPbList");
-  if(list) list.innerHTML=practiceBanks().map(b=>`<div class="alist"><div><b>${esc(b.chapter)}</b><br><span>${en2bn((b.questions||[]).length)}টি প্রশ্ন${b.neg?" · নেগেটিভ −"+esc(String(b.negMark||0.25)):""}${b.courseId?" · "+esc((DB.courses.find(c=>c.id===b.courseId)||{}).name||""):""}</span></div><div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" onclick="editBank('${b.id}')">সম্পাদনা</button><button class="btn btn-red btn-sm" onclick="delBank('${b.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">এখনো কোনো ব্যাংক নেই।</p>';
+  if(list) list.innerHTML=practiceBanks().map(b=>`<div class="alist"><div><b>${esc(b.chapter)}</b><br><span>${en2bn((b.questions||[]).length)}টি প্রশ্ন${b.public?" · পাবলিক এক্সাম":""}${b.neg?" · নেগেটিভ −"+esc(String(b.negMark||0.25)):""}${b.courseId?" · "+esc((DB.courses.find(c=>c.id===b.courseId)||{}).name||""):""}</span></div><div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" onclick="editBank('${b.id}')">সম্পাদনা</button><button class="btn btn-red btn-sm" onclick="delBank('${b.id}')">মুছুন</button></div></div>`).join("")||'<p style="color:var(--muted)">এখনো কোনো ব্যাংক নেই।</p>';
   renderPrQList();
 }
 function renderPrQList(){
@@ -3465,14 +3545,14 @@ function renderPrQList(){
 }
 window.saveBank=function(){
   const chapter=$("#pbChapter").value.trim(); if(!chapter){ toast("অধ্যায়ের নাম লিখুন"); return; }
-  const data={chapter,courseId:$("#pbCourse").value||"",neg:$("#pbNeg").checked,negMark:Number($("#pbNegMark").value||0.25)};
+  const data={chapter,courseId:$("#pbCourse").value||"",neg:$("#pbNeg").checked,negMark:Number($("#pbNegMark").value||0.25),public:$("#pbPublic").checked};
   if(editBankId){ const b=practiceBanks().find(x=>x.id===editBankId); if(b) Object.assign(b,data); }
   else { DB.practiceBanks=practiceBanks(); DB.practiceBanks.push({id:uid(),questions:[],...data}); }
-  save(); resetBankForm(); renderPracticeAdmin(); renderPractice(); toast("ব্যাংক সেভ হয়েছে");
+  save(); resetBankForm(); renderPracticeAdmin(); renderPractice(); renderPublicExams(); toast("ব্যাংক সেভ হয়েছে");
 };
-window.editBank=function(id){ const b=practiceBanks().find(x=>x.id===id); if(!b) return; editBankId=id; $("#pbChapter").value=b.chapter||""; $("#pbCourse").value=b.courseId||""; $("#pbNeg").checked=!!b.neg; $("#pbNegMark").value=b.negMark||0.25; const sel=$("#pqBank"); if(sel){ sel.value=id; renderPrQList(); } window.scrollTo({top:0,behavior:"smooth"}); };
-window.resetBankForm=function(){ editBankId=null; ["pbChapter","pbNegMark"].forEach(i=>$("#"+i).value=""); $("#pbNeg").checked=false; $("#pbCourse").value=""; };
-window.delBank=function(id){ askConfirm("এই ব্যাংক ও এর সব প্রশ্ন মুছে ফেলবেন?",()=>{ DB.practiceBanks=practiceBanks().filter(x=>x.id!==id); save(); renderPracticeAdmin(); renderPractice(); toast("মুছে ফেলা হয়েছে"); }); };
+window.editBank=function(id){ const b=practiceBanks().find(x=>x.id===id); if(!b) return; editBankId=id; $("#pbChapter").value=b.chapter||""; $("#pbCourse").value=b.courseId||""; $("#pbNeg").checked=!!b.neg; $("#pbNegMark").value=b.negMark||0.25; $("#pbPublic").checked=!!b.public; const sel=$("#pqBank"); if(sel){ sel.value=id; renderPrQList(); } window.scrollTo({top:0,behavior:"smooth"}); };
+window.resetBankForm=function(){ editBankId=null; ["pbChapter","pbNegMark"].forEach(i=>$("#"+i).value=""); $("#pbNeg").checked=false; $("#pbPublic").checked=false; $("#pbCourse").value=""; };
+window.delBank=function(id){ askConfirm("এই ব্যাংক ও এর সব প্রশ্ন মুছে ফেলবেন?",()=>{ DB.practiceBanks=practiceBanks().filter(x=>x.id!==id); save(); renderPracticeAdmin(); renderPractice(); renderPublicExams(); toast("মুছে ফেলা হয়েছে"); }); };
 window.savePrQ=function(){
   const bankId=$("#pqBank").value; const b=practiceBanks().find(x=>x.id===bankId);
   if(!b){ toast("প্রথমে একটি ব্যাংক বানান"); return; }
@@ -4094,9 +4174,9 @@ function getPos(courseId,lecId){ const pr=myProg(courseId); return (pr.pos&&pr.p
 function savePos(courseId,lecId,sec){ if(!getSession()||!(sec>0)) return; const pr=myProg(courseId); pr.pos=pr.pos||{}; pr.pos[lecId]=Math.floor(sec); saveMyProg(courseId,pr); }
 window.setSpeed=function(r,btn){
   $$(".speed-row .sp").forEach(b=>b.classList.toggle("on",Number(b.dataset.rate)===Number(r)));
-  const vid=document.querySelector("#videoModalBody video.vplayer");
+  const vid=document.querySelector("#watchWrap video.vplayer");
   if(vid){ vid.playbackRate=Number(r); return; }
-  const fr=document.querySelector("#videoModalBody iframe#ytPlayer");
+  const fr=document.querySelector("#watchWrap iframe#ytPlayer");
   if(fr&&fr.contentWindow){ try{ fr.contentWindow.postMessage(JSON.stringify({event:"command",func:"setPlaybackRate",args:[Number(r)]}),"*"); }catch(e){} }
 };
 function stopPlayerWatch(){
@@ -4107,7 +4187,7 @@ function stopPlayerWatch(){
 function setupPlayer(courseId,lecId){
   stopPlayerWatch();
   const saved=getPos(courseId,lecId);
-  const vid=document.querySelector("#videoModalBody video.vplayer");
+  const vid=document.querySelector("#watchWrap video.vplayer");
   if(vid){
     _playerCtx={courseId,lecId,vid};
     vid.addEventListener("loadedmetadata",()=>{ if(saved>3&&saved<vid.duration-2){ try{ vid.currentTime=saved; }catch(e){} } });
@@ -4116,7 +4196,7 @@ function setupPlayer(courseId,lecId){
     vid.addEventListener("pause",()=>savePos(courseId,lecId,vid.currentTime));
     return;
   }
-  const fr=document.querySelector("#videoModalBody iframe#ytPlayer");
+  const fr=document.querySelector("#watchWrap iframe#ytPlayer");
   if(fr){
     _playerCtx={courseId,lecId,vid:null};
     if(saved>5){ try{ fr.src=fr.src+(fr.src.includes("?")?"&":"?")+"start="+Math.floor(saved); }catch(e){} }
