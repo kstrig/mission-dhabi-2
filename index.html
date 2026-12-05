@@ -1332,6 +1332,18 @@ footer .brand-ic{width:18px;height:18px}
 .inv-box td,.inv-box th{border:1px solid #ddd;padding:8px 10px;text-align:left}
 @media print{body.printing-invoice>*{display:none!important}body.printing-invoice #invoicePrint{display:block!important;position:static!important}}
 @media(max-width:640px){.stat-cards{grid-template-columns:repeat(2,1fr)}.sup-widget{left:12px;bottom:88px}}
+
+/* FREE/PAID labels + next-live banner (Boss 2026-12-05) */
+.badge-paid{background:#3A0A10;color:#FFD9DC}
+.vfree{position:absolute;top:10px;left:10px;background:#0B6E4F;color:#fff;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.vfree-note{display:block;color:#0B6E4F;font-size:.8rem;font-weight:700;margin-top:2px}
+.free-note{background:#E5F4EE;color:#0B4A35;border-radius:10px;padding:7px 10px;font-size:.85rem;font-weight:700;margin:8px 0}
+.next-live{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,#0B6E4F,#0A4A36);color:#fff;border-radius:14px;padding:12px 16px;margin:0 0 18px;font-weight:700;box-shadow:var(--shadow-lg)}
+.next-live .nl-badge{background:#fff;color:#0B6E4F;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:800}
+.next-live.is-live{background:linear-gradient(90deg,var(--red),var(--red-d))}
+.next-live .nl-live{display:inline-flex;align-items:center;gap:6px}
+.next-live .nl-live .dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:nlpulse 1.2s infinite}
+@keyframes nlpulse{0%,100%{opacity:1}50%{opacity:.35}}
 </style>
 </head>
 <body>
@@ -1406,6 +1418,7 @@ footer .brand-ic{width:18px;height:18px}
 <section class="sec" id="homeRoutineSec">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">লাইভ ক্লাস</span><h2>সাপ্তাহিক লাইভ ক্লাসের রুটিন</h2><p>ফ্রি ক্লাসে সরাসরি প্রশ্ন করুন, উত্তর পান স্যারের কাছ থেকে</p></div>
+    <div class="next-live"><span class="nl-badge">ফ্রি লাইভ</span><span class="next-live-txt">পরবর্তী লাইভ ক্লাসের সময় শীঘ্রই জানানো হবে</span></div>
     <div class="live-grid">
       <div class="panel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> ক্লাস রুটিন</h3><div style="overflow-x:auto"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th><th></th></tr></thead><tbody id="routineBodyHome"></tbody></table></div></div>
       <div class="live-now"><span class="lv"><span class="dot"></span>LIVE</span><h3 id="liveTitleHome">আজকের ফ্রি লাইভ ক্লাস</h3><p id="liveTextHome"></p><a class="btn" style="background:#fff;color:var(--red)" id="liveJoinBtnHome" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 14 8-14 8z"/></svg> লাইভ ক্লাসে জয়েন করুন</a></div>
@@ -1541,6 +1554,7 @@ footer .brand-ic{width:18px;height:18px}
 <section class="sec" style="min-height:70vh">
   <div class="wrap">
     <div class="sec-head"><span class="kicker">রুটিন</span><h2>লাইভ ক্লাসের রুটিন</h2><p>কোন দিন, কয়টায়, কোন বিষয়ের ক্লাস — সব এখানে</p></div>
+    <div class="next-live"><span class="nl-badge">ফ্রি লাইভ</span><span class="next-live-txt">পরবর্তী লাইভ ক্লাসের সময় শীঘ্রই জানানো হবে</span></div>
     <div class="live-grid">
       <div class="panel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> সাপ্তাহিক রুটিন</h3><div style="overflow-x:auto"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th><th></th></tr></thead><tbody id="routineBody"></tbody></table></div></div>
       <div class="live-now"><span class="lv"><span class="dot"></span>LIVE</span><h3 id="liveTitle">আজকের ফ্রি লাইভ ক্লাস</h3><p id="liveText"></p><a class="btn" style="background:#fff;color:var(--red)" id="liveJoinBtn" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 14 8-14 8z"/></svg> লাইভ ক্লাসে জয়েন করুন</a></div>
@@ -1741,7 +1755,7 @@ footer .brand-ic{width:18px;height:18px}
           <div id="myOrdersList"></div>
         </div>
         <div class="dash-panel" id="dash-live">
-          <div class="panel"><h3 id="liveTitleDash">আজকের ফ্রি লাইভ ক্লাস</h3>
+          <div class="panel"><h3 id="liveTitleDash">আজকের ফ্রি লাইভ ক্লাস</h3><p class="next-live-txt" style="font-weight:700;color:#0B6E4F;margin-top:6px">পরবর্তী লাইভ ক্লাসের সময় শীঘ্রই জানানো হবে</p>
             <div style="overflow-x:auto;margin-top:10px"><table class="routine"><thead><tr><th>দিন</th><th>সময়</th><th>ক্লাস</th><th>বিষয়/অধ্যায়</th><th></th></tr></thead><tbody id="routineBodyDash"></tbody></table></div>
             <a class="btn btn-red btn-sm" style="margin-top:14px" id="liveJoinDash" href="#" target="_blank" rel="noopener">লাইভ ক্লাসে জয়েন করুন</a>
             <div id="latestLiveDash" style="margin-top:16px"></div>
@@ -3045,7 +3059,7 @@ function courseCard(c){
       <ul class="feat">${(c.features||[]).slice(0,4).map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
       ${couponBoxHtml(c)}
       ${seatStartHtml(c)}
-      <div class="price-row"><span class="price">${isFreeCourse(c)?"ফ্রি":taka(c.price)}</span>${c.oldPrice?`<span class="old">${taka(c.oldPrice)}</span>`:""}<span class="per">${esc(c.per||"")}</span></div>
+      ${isFreeCourse(c)?`<p class="free-note">সবার জন্য ফ্রি — অ্যাকাউন্ট ছাড়াই দেখা যাবে</p>`:""}<div class="price-row"><span class="price">${isFreeCourse(c)?"ফ্রি":taka(c.price)}</span>${c.oldPrice?`<span class="old">${taka(c.oldPrice)}</span>`:""}<span class="per">${esc(c.per||"")}</span></div>
       <div class="acts">
         <button class="btn btn-outline btn-sm" onclick="openDetail('${c.id}')">বিস্তারিত</button>
         ${enrolled?`<button class="btn btn-green btn-sm" onclick="openDetail('${c.id}')">${ic('check-circle')} ক্লাস দেখুন</button>`:(closed?`<button class="btn btn-outline btn-sm" disabled>${ic('lock')} ভর্তি বন্ধ</button>`:(c.trial?`<button class="btn btn-green btn-sm" onclick="startTrial('${c.id}')">${ic('award')} ফ্রি ট্রায়াল শুরু করুন</button>`:(isFreeCourse(c)?`<button class="btn btn-green btn-sm" onclick="go('freebook')">ফ্রি ক্লাসে যোগ দিন</button>`:`<button class="btn btn-red btn-sm" onclick="buyCourse('${c.id}')">কোর্সটি কিনুন</button>`)))}
@@ -3086,13 +3100,13 @@ function renderDetail(){
       const drip=dripLocked(l);
       const open=(l.free||enrolled)&&!drip;
       const done=(_pr.done||[]).includes(l.id);
-      return `<div class="lec-row"><button class="lec ${open?"free":"locked"} ${done?"done":""}" onclick="openLecture('${c.id}','${l.id}')"><span>${done?ic("check-circle"):(drip?ic("clock"):(open?ic("play"):ic("lock")))}</span>${cleanThumbFor(l)?`<img class="lec-thumb" src="${esc(cleanThumbFor(l))}" alt="" loading="lazy">`:""}<span class="lec-t">${esc(l.title)}${l.dur?` <span class="badge badge-gold">${esc(l.dur)}</span>`:""}${l.recorded?` <span class="badge badge-dark">রেকর্ডিং${l.date?" · "+esc(l.date):""}</span>`:""}${drip?` <span class="badge badge-gold">খুলবে: ${esc(fmtDateBn(l.unlockDate))}</span>`:""}</span><span class="lk">${drip?("খুলবে: "+esc(fmtDateBn(l.unlockDate))):(l.free?"ফ্রি":(enrolled?"দেখুন":"লক করা"))}</span></button>${(open&&getSession())?`<button class="done-btn ${done?"on":""}" onclick="toggleLectureDone('${c.id}','${l.id}')">${done?ic('check')+" শেষ":"শেষ করুন"}</button>`:""}</div>`;
+      return `<div class="lec-row"><button class="lec ${open?"free":"locked"} ${done?"done":""}" onclick="openLecture('${c.id}','${l.id}')"><span>${done?ic("check-circle"):(drip?ic("clock"):(open?ic("play"):ic("lock")))}</span>${cleanThumbFor(l)?`<img class="lec-thumb" src="${esc(cleanThumbFor(l))}" alt="" loading="lazy">`:""}<span class="lec-t">${esc(l.title)}${lecBadge(l,c,enrolled,drip)}${l.dur?` <span class="badge badge-gold">${esc(l.dur)}</span>`:""}${l.recorded?` <span class="badge badge-dark">রেকর্ডিং${l.date?" · "+esc(l.date):""}</span>`:""}${drip?` <span class="badge badge-gold">খুলবে: ${esc(fmtDateBn(l.unlockDate))}</span>`:""}</span><span class="lk">${drip?("খুলবে: "+esc(fmtDateBn(l.unlockDate))):(l.free?"ফ্রি":(enrolled?"দেখুন":"লক করা"))}</span></button>${(open&&getSession())?`<button class="done-btn ${done?"on":""}" onclick="toggleLectureDone('${c.id}','${l.id}')">${done?ic('check')+" শেষ":"শেষ করুন"}</button>`:""}</div>`;
     }).join("")}`).join("")}</div></div>`).join("")||`<div class="empty-note">কারিকুলাম শীঘ্রই যোগ হবে</div>`;
   const recordedList=allLectures(c).filter(l=>l.recorded);
-  const recordedHtml=recordedList.length?`<h3 style="margin:20px 0 8px">আগের ক্লাসের রেকর্ডিং</h3>${recordedList.map(l=>{ const open=l.free||enrolled; return `<div class="rec-item"><span>${open?ic("video"):ic("lock")}</span><span class="rt"><b>${esc(l.title)}</b>${l.date?`<br><span style="color:var(--muted);font-size:.85rem">${ic('calendar')} ${esc(l.date)}</span>`:""}</span>${open?`<button class="btn btn-green btn-sm" onclick="openLecture('${c.id}','${l.id}')">${ic('play')} দেখুন</button>`:`<button class="btn btn-outline btn-sm" onclick="buyCourse('${c.id}')">${ic('lock')} ভর্তি হোন</button>`}</div>`; }).join("")}`:"";
+  const recordedHtml=recordedList.length?`<h3 style="margin:20px 0 8px">আগের ক্লাসের রেকর্ডিং</h3>${recordedList.map(l=>{ const open=l.free||enrolled; return `<div class="rec-item"><span>${open?ic("video"):ic("lock")}</span><span class="rt"><b>${esc(l.title)}</b>${lecBadge(l,c,enrolled,false)}${l.date?`<br><span style="color:var(--muted);font-size:.85rem">${ic('calendar')} ${esc(l.date)}</span>`:""}</span>${open?`<button class="btn btn-green btn-sm" onclick="openLecture('${c.id}','${l.id}')">${ic('play')} দেখুন</button>`:`<button class="btn btn-outline btn-sm" onclick="buyCourse('${c.id}')">${ic('lock')} ভর্তি হোন</button>`}</div>`; }).join("")}`:"";
   const courseReviews=courseReviewsFor(c);
   $("#detailWrap").innerHTML=`
-  <span class="badge badge-green">${esc(c.mode||"অনলাইন")}</span> ${catName(c.categoryId)?`<span class="badge badge-dark">${esc(catName(c.categoryId))}</span>`:""} ${d?`<span class="badge badge-red">${d}% OFF</span>`:""} 
+  ${isFreeCourse(c)?`<span class="badge badge-green">সবার জন্য ফ্রি — অ্যাকাউন্ট ছাড়াই দেখা যাবে</span> `:""}<span class="badge badge-green">${esc(c.mode||"অনলাইন")}</span> ${catName(c.categoryId)?`<span class="badge badge-dark">${esc(catName(c.categoryId))}</span>`:""} ${d?`<span class="badge badge-red">${d}% OFF</span>`:""} 
   <h2 style="font-size:clamp(1.5rem,4vw,2.1rem);margin-top:10px;line-height:1.3">${esc(c.name)}</h2>
   <p style="color:var(--muted)">${esc(c.forWhom||"")}</p>
   <p style="margin-top:6px">${ratingHtml(c)}${studentsHtml(c)} ·  ${en2bn(lectureCount(c))}টি লেকচার</p>
@@ -3196,7 +3210,7 @@ function renderWatch(courseId,lecId){
   }
   const _doneNow=doneArr.includes(lecId);
   const pl=flat.map(x=>{ const l=x.l; const open=l.free||enrolled; const drip=dripLocked(l); const dn=doneArr.includes(l.id); const cur=l.id===lecId;
-    return `<button class="watch-pl-item ${cur?"on":""}" onclick="openLecture('${courseId}','${l.id}')">${cleanThumbFor(l)?`<img class="watch-pl-thumb" src="${esc(cleanThumbFor(l))}" alt="" loading="lazy">`:`<span class="watch-pl-thumb watch-pl-noimg">${ic('video')}</span>`}<span class="watch-pl-t">${esc(l.title)}${l.dur?` <span class="badge badge-gold">${esc(l.dur)}</span>`:""}${drip?` <span class="badge badge-gold">খুলবে: ${esc(fmtDateBn(l.unlockDate))}</span>`:""}</span><span class="watch-pl-ic">${dn?ic("check-circle"):(drip?ic("clock"):(open?ic("play"):ic("lock")))}</span></button>`; }).join("");
+    return `<button class="watch-pl-item ${cur?"on":""}" onclick="openLecture('${courseId}','${l.id}')">${cleanThumbFor(l)?`<img class="watch-pl-thumb" src="${esc(cleanThumbFor(l))}" alt="" loading="lazy">`:`<span class="watch-pl-thumb watch-pl-noimg">${ic('video')}</span>`}<span class="watch-pl-t">${esc(l.title)}${lecBadge(l,c,enrolled,drip)}${l.dur?` <span class="badge badge-gold">${esc(l.dur)}</span>`:""}${drip?` <span class="badge badge-gold">খুলবে: ${esc(fmtDateBn(l.unlockDate))}</span>`:""}</span><span class="watch-pl-ic">${dn?ic("check-circle"):(drip?ic("clock"):(open?ic("play"):ic("lock")))}</span></button>`; }).join("");
   $("#watchWrap").innerHTML=`
   <button class="btn btn-outline btn-sm" onclick="openDetail('${courseId}')" style="margin-bottom:16px">${ic('arrow-left')} কোর্সে ফিরুন</button>
   <div class="watch-grid">
@@ -3576,6 +3590,11 @@ window.dashVerifyCert=function(){
 
 /* ===== Routine / videos / results / reviews / faq ===== */
 const DAYS=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
+function bnDigits(s){ return String(s||"").replace(/[০-৯]/g,function(d){ return "০১২৩৪৫৬৭৮৯".indexOf(d); }); }
+function parseBnTime(t){ const s=bnDigits(t); const m=s.match(/(\d{1,2})/); if(!m) return null; let h=parseInt(m[1],10); const tt=String(t||""); if(/রাত|সন্ধ্যা/.test(tt)){ h=(h===12?0:h+12); } else if(/দুপুর|বিকাল|বিকেল/.test(tt)){ h=(h===12?12:h+12); } else if(/সকাল/.test(tt)){ h=(h===12?0:h); } return h; }
+function nextLiveInfo(){ const rows=(DB.schedule||[]).map(r=>({r:r,h:parseBnTime(r.time),d:DAYS.indexOf(r.day)})).filter(x=>x.h!==null&&x.d>=0); if(!rows.length) return null; const now=new Date(); let live=null, nxt=null; rows.forEach(x=>{ for(let add=0;add<8;add++){ const dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+add,x.h,0,0); if(dt.getDay()!==x.d) continue; const end=new Date(dt.getTime()+2*3600*1000); if(now>=dt&&now<end){ live={row:x.r,when:dt,live:true}; break; } if(dt>now){ if(!nxt||dt<nxt.when) nxt={row:x.r,when:dt,live:false}; break; } } }); return live||nxt; }
+function renderNextLive(){ const info=nextLiveInfo(); const txts=document.querySelectorAll(".next-live-txt"); let html; if(!info){ html="পরবর্তী লাইভ ক্লাসের সময় শীঘ্রই জানানো হবে"; } else if(info.live){ html=`<span class="nl-live"><span class="dot"></span>এখন লাইভ চলছে</span> — ${esc(info.row.cls)} (${esc(info.row.topic)}) · সবার জন্য ফ্রি`; } else { const dayName=DAYS[info.when.getDay()]; const isToday=info.when.toDateString()===new Date().toDateString(); html=`পরবর্তী লাইভ ক্লাস: ${isToday?"আজ":esc(dayName)} ${esc(info.row.time)} — ${esc(info.row.cls)} (${esc(info.row.topic)}) · সবার জন্য ফ্রি`; } txts.forEach(el=>{ el.innerHTML=html; const wrap=el.closest(".next-live"); if(wrap) wrap.classList.toggle("is-live",!!(info&&info.live)); }); const hp=document.getElementById("heroPill"); if(hp&&info&&info.live) hp.textContent="এখন লাইভ চলছে — ফ্রি ক্লাসে যোগ দিন"; document.querySelectorAll(".live-now .lv").forEach(el=>{ el.innerHTML=(info&&info.live)?`<span class="dot"></span>LIVE · এখন চলছে`:`<span class="dot"></span>পরবর্তী ফ্রি লাইভ ক্লাস`; }); }
+function lecBadge(l,c,enrolled,drip){ if(drip) return ""; if(isFreeCourse(c)) return ` <span class="badge badge-green">ফ্রি</span>`; if(l.free) return ` <span class="badge badge-green">ফ্রি ডেমো</span>`; return enrolled?"":` <span class="badge badge-paid">পেইড</span>`; }
 function renderRoutineInto(bodyId,titleId){
   const today=DAYS[new Date().getDay()];
   const order={"শনিবার":0,"রবিবার":1,"সোমবার":2,"মঙ্গলবার":3,"বুধবার":4,"বৃহস্পতিবার":5,"শুক্রবার":6};
@@ -3584,6 +3603,7 @@ function renderRoutineInto(bodyId,titleId){
   document.getElementById(bodyId).innerHTML=rows.length?rows.map(r=>`<tr class="${r.day===today?"today":""}"><td class="rc-day">${esc(r.day)}${r.day===today?'<span class="today-tag">আজ</span>':""}</td><td class="rc-time">${esc(r.time)}</td><td class="rc-cls">${esc(r.cls)}</td><td class="rc-topic">${esc(r.topic)}</td><td class="rc-join"><a class="btn btn-red btn-sm" href="${esc(r.join||joinBase)}" target="_blank" rel="noopener">জয়েন</a></td></tr>`).join(""):`<tr><td colspan="5" style="text-align:center;color:var(--muted)">রুটিন শীঘ্রই যোগ হবে</td></tr>`;
   const t=rows.find(r=>r.day===today);
   document.getElementById(titleId).textContent=t?("আজকের ক্লাস: "+t.cls+" — "+t.topic+" ("+t.time+")"):"আজকের ফ্রি লাইভ ক্লাস";
+  renderNextLive();
 }
 function ytId(url){ const m=String(url||"").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/); return m?m[1]:null; }
 function fbNormUrl(url){
@@ -3620,7 +3640,7 @@ function videoEmbed(url,source,opts){
 function renderWatchFree(url,title,thumb){
   watchCtx=null; stopPlayerWatch(); revokeBlob();
   const vids=(DB.videos||[]);
-  const pl=vids.map(v=>`<button class="watch-pl-item ${v.url===url?"on":""}" onclick="openVideoById('${esc(v.id)}')">${cleanThumbFor(v)?`<img class="watch-pl-thumb" src="${esc(cleanThumbFor(v))}" alt="" loading="lazy">`:`<span class="watch-pl-thumb watch-pl-noimg">${ic('video')}</span>`}<span class="watch-pl-t">${esc(v.title)}${v.dur?` <span class="badge badge-gold">${esc(v.dur)}</span>`:""}</span><span class="watch-pl-ic">${ic("play")}</span></button>`).join("");
+  const pl=vids.map(v=>`<button class="watch-pl-item ${v.url===url?"on":""}" onclick="openVideoById('${esc(v.id)}')">${cleanThumbFor(v)?`<img class="watch-pl-thumb" src="${esc(cleanThumbFor(v))}" alt="" loading="lazy">`:`<span class="watch-pl-thumb watch-pl-noimg">${ic('video')}</span>`}<span class="watch-pl-t">${esc(v.title)} <span class="badge badge-green">ফ্রি</span>${v.dur?` <span class="badge badge-gold">${esc(v.dur)}</span>`:""}</span><span class="watch-pl-ic">${ic("play")}</span></button>`).join("");
   $("#watchWrap").innerHTML=`
   <button class="btn btn-outline btn-sm" onclick="go('home')" style="margin-bottom:16px">${ic('arrow-left')} হোমে ফিরুন</button>
   <div class="watch-grid">
@@ -3640,14 +3660,14 @@ function renderVideosInto(wrapId,gridId){
   const list=DB.videos||[];
   document.getElementById(wrapId).style.display=list.length?"":"none";
   document.getElementById(gridId).innerHTML=list.map(v=>{
-    const _th=cleanThumbFor(v); if(_th) return `<div class="vcard"><div class="vthumb" onclick="openVideoById('${esc(v.id)}')"><img src="${esc(_th)}" alt="${esc(v.title)}" loading="lazy"><span class="vplay">${ic('play')}</span>${v.dur?`<span class="vdur">${esc(v.dur)}</span>`:""}</div><div class="vt">${esc(v.title)}</div></div>`;
-    return `<div class="vcard">${videoEmbed(v.url)}<div class="vt">${esc(v.title)}</div></div>`;
+    const _th=cleanThumbFor(v); if(_th) return `<div class="vcard"><div class="vthumb" onclick="openVideoById('${esc(v.id)}')"><span class="badge vfree">ফ্রি</span><img src="${esc(_th)}" alt="${esc(v.title)}" loading="lazy"><span class="vplay">${ic('play')}</span>${v.dur?`<span class="vdur">${esc(v.dur)}</span>`:""}</div><div class="vt">${esc(v.title)}<span class="vfree-note">সবার জন্য ফ্রি</span></div></div>`;
+    return `<div class="vcard">${videoEmbed(v.url)}<div class="vt">${esc(v.title)}<span class="vfree-note">সবার জন্য ফ্রি</span></div></div>`;
   }).join("");
 }
 function renderLatestLive(){
   const L=(DB.settings&&DB.settings.latestLive)||{};
   const ttl=String(L.title||"সর্বশেষ লাইভ ক্লাস").replace(/'/g,"");
-  const html=L.url?`<div class="latest-live"><div class="ll-thumb" onclick="openVideo('${esc(L.url)}','${esc(ttl)}')"><img src="${esc(cleanThumbFor(L)||FB_THUMBS.c4)}" alt="" loading="lazy"><span class="vplay">${ic('play')}</span>${L.dur?`<span class="vdur">${esc(L.dur)}</span>`:""}</div><div class="ll-body"><span class="badge badge-red">সর্বশেষ লাইভ ক্লাস</span><h3>${esc(L.title||"")}</h3><p style="color:var(--muted);margin-bottom:10px">স্যারের সর্বশেষ Facebook লাইভ ক্লাসের রেকর্ডিং — এখনই দেখুন।</p><button class="btn btn-red btn-sm" onclick="openVideo('${esc(L.url)}','${esc(ttl)}')">${ic('play')} এখনই দেখুন</button></div></div>`:"";
+  const html=L.url?`<div class="latest-live"><div class="ll-thumb" onclick="openVideo('${esc(L.url)}','${esc(ttl)}')"><span class="badge vfree">ফ্রি</span><img src="${esc(cleanThumbFor(L)||FB_THUMBS.c4)}" alt="" loading="lazy"><span class="vplay">${ic('play')}</span>${L.dur?`<span class="vdur">${esc(L.dur)}</span>`:""}</div><div class="ll-body"><span class="badge badge-red">সর্বশেষ লাইভ ক্লাস</span> <span class="badge badge-green">ফ্রি</span><h3>${esc(L.title||"")}</h3><p style="color:var(--muted);margin-bottom:10px">স্যারের সর্বশেষ Facebook লাইভ ক্লাসের রেকর্ডিং — এখনই দেখুন।</p><button class="btn btn-red btn-sm" onclick="openVideo('${esc(L.url)}','${esc(ttl)}')">${ic('play')} এখনই দেখুন</button></div></div>`:"";
   ["latestLiveHome","latestLivePage","latestLiveDash"].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=html; });
 }
 
