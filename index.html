@@ -1101,6 +1101,29 @@ footer .brand-ic{width:18px;height:18px}
   .hsearch{height:40px}
 }
 
+/* ===== MOBILE DASHBOARD STACK FIX (Boss screenshot 2026-12-05) =====
+   Root cause: the later ".dash{grid-template-columns:282px minmax(0,1fr)}"
+   (overflow pass) overrode the ≤860px 1fr rule, squeezing dash-main.
+   This final block re-asserts stacking at ≤860px. */
+@media(max-width:860px){
+  .dash{grid-template-columns:1fr;gap:16px}
+  .dash>*{min-width:0}
+  .dash-main{width:100%;min-width:0}
+  .lantern-nav{width:100%}
+  .ln-list{flex-direction:row;flex-wrap:nowrap}
+  .ln-link{flex:1 1 0;min-width:0;font-size:.72rem;padding:8px 2px}
+  .ln-link .svgic{width:18px;height:18px}
+  #myCourseGrid{grid-template-columns:1fr}
+  #myCourseGrid .ccard .thumb{height:170px}
+  .rec-item .rt{min-width:0;flex:1}
+  .dash-panel .panel{max-width:100%}
+  .dash-quick .btn{flex:1 1 45%}
+}
+@media(max-width:400px){
+  .ln-link{font-size:.66rem}
+  #myCourseGrid .ccard .thumb{height:150px}
+}
+
 </style>
 </head>
 <body>
