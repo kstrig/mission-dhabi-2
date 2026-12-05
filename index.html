@@ -2232,7 +2232,7 @@ const BOOK_COVERS={b1:"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy5
 const _thumbKey=u=>String(u||"").trim().replace(/\/+$/,"");
 const SEEDED_FB_THUMBS={}; FB_CLASSES.forEach(x=>{ SEEDED_FB_THUMBS[_thumbKey(x.url)]=x.thumb; }); FB_PROMOS.forEach(x=>{ SEEDED_FB_THUMBS[_thumbKey(x.url)]=x.thumb; });
 const SEEDED_FB_BY_ID={fv1:FB_THUMBS.c1,fv2:FB_THUMBS.c2,fv3:FB_THUMBS.c3,fv4:FB_THUMBS.c4,fv5:FB_THUMBS.p1,fv6:FB_THUMBS.p2};
-function seededThumbFor(url,id){ if(id&&SEEDED_FB_BY_ID[id]) return SEEDED_FB_BY_ID[id]; return SEEDED_FB_THUMBS[_thumbKey(url)]||""; }
+function seededThumbFor(url,id){ if(id&&SEEDED_FB_BY_ID[id]) return SEEDED_FB_BY_ID[id]; const _t=SEEDED_FB_THUMBS[_thumbKey(url)]; if(_t) return _t; try{ return SEEDED_FB_THUMBS[_thumbKey(fbNormUrl(url))]||""; }catch(e){ return ""; } }
 function cleanThumbFor(o){ if(!o) return ""; return seededThumbFor(o.url,o.id)||o.thumb||""; }
 function fbLec(x,free){ return {id:uid(),title:x.title,url:x.url,free:!!free,recorded:true,date:"",dur:x.dur||"",thumb:x.thumb||"",source:"facebook"}; }
 function fbClassesModule(){ return {id:uid(),title:"স্যারের ফ্রি ক্লাস (Facebook লাইভ রেকর্ডিং)",topics:[{id:uid(),title:"HSC English ফ্রি ক্লাস",lectures:FB_CLASSES.map(x=>fbLec(x,true))}]}; }
@@ -2537,6 +2537,15 @@ try{
   if((DB.v||0)<14){
     (DB.practiceBanks||[]).forEach(b=>{ if(b.public===undefined&&(b.id==="pb1"||b.id==="pb2")) b.public=true; });
     DB.v=14; save();
+  }
+}catch(e){}
+try{
+  if((DB.v||0)<15){
+    const _fixThumb15=o=>{ if(!o) return; if(o.url) o.url=fbNormUrl(o.url); const ct=seededThumbFor(o.url,o.id); if(ct) o.thumb=ct; };
+    (DB.videos||[]).forEach(_fixThumb15);
+    (DB.courses||[]).forEach(c=>(c.modules||[]).forEach(m=>(m.topics||[]).forEach(t=>(t.lectures||[]).forEach(_fixThumb15))));
+    if(DB.settings&&DB.settings.latestLive) _fixThumb15(DB.settings.latestLive);
+    DB.v=15; save();
   }
 }catch(e){}
 function save(){ localStorage.setItem(LS,JSON.stringify(DB)); }
