@@ -910,6 +910,77 @@ header{background:rgba(255,253,248,.96);border-bottom:1px solid var(--line)}
 .posters{padding:0}
 .poster{border-color:var(--line)}
 @media(max-width:640px){.hero{min-height:520px}.hero-in{padding:56px 0 70px}}
+
+/* ===== CONTRAST FIX (Boss 2026-12-05): light v1 theme — no white-on-white, bell visible ===== */
+.ccard,.panel,.dl-card,.exam-card,.price-card,.sir-story,.cta-card,.vcard{background:#fff;border:1px solid #E0D8C8;backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--ink)}
+.sir-story{background:linear-gradient(135deg,#fff,var(--cream))}
+.ccard .price,.price-card .price{color:var(--red)}
+.badge-green{background:#E5F4EE;color:#0B6E4F}
+.badge-gold{background:#FDF0DC;color:#9A6A14}
+.demo-note{background:#FDF0DC;color:#6B4E0B;border:1px dashed var(--gold)}
+.dd-menu,.mmenu{background:#fff;border-color:var(--line);color:var(--ink)}
+.dd-menu a:hover{background:#FBF6EC}
+.mmenu a{border-bottom-color:#F3EFE5;color:var(--ink)}
+table.routine th{color:#fff}
+.hsearch input,.filterbar .fsearch input{background:#fff;color:var(--ink);border-color:#C9D2DC}
+input,select,textarea{background:#fff;color:var(--ink)}
+.fld input,.fld select,.fld textarea{background:#FFFEFA;color:var(--ink);border-color:#C9D2DC}
+.auth-box input,.auth-box select,.auth-box textarea,#view-freebook input,#view-freebook select,#view-freebook textarea,#view-checkout input,#view-checkout select,#view-checkout textarea,#view-cert input{background:transparent;border-bottom:1.5px dashed rgba(27,36,48,.45);color:var(--ink)}
+.steps span{background:#fff;border-color:#D8DEE6;color:var(--muted)}
+.steps span.on{background:var(--red);border-color:var(--red);color:#fff}
+.steps span.done{background:#E5F4EE;border-color:var(--green);color:var(--green)}
+.gbtn{background:#fff;color:var(--ink);border-color:#C9D2DC}
+.quiz-opt,.plan-card,.addon-row,.free-chk{background:#fff;color:var(--ink);border-color:#D8DEE6}
+.plan-card.on{border-color:var(--red)}
+.quiz-opt.right{border-color:var(--green);background:#E5F4EE}
+.quiz-opt.wrong{border-color:var(--danger);background:#FDECEC}
+.empty-note{background:#fff;border-color:#C9D2DC;color:var(--muted)}
+.vplaceholder{background:var(--bg-alt);border-color:#C9D2DC;color:var(--ink)}
+.sheet .x{background:#F3EFE5;color:var(--ink)}
+.module>button{background:#FBF6EC;color:var(--ink)}
+.done-btn{border-color:#C9D2DC;color:#43536A}
+.stars .st-off{color:#B9C4D0}
+.burger{color:var(--ink)}
+.bell-wrap{margin-right:2px}
+.bell-btn{background:#fff;border:1.5px solid #C9D2DC;color:#1B2430;width:42px;height:42px}
+.bell-btn .svgic{width:20px;height:20px}
+.bell-btn:hover{border-color:var(--red);color:var(--red)}
+.notif-panel{background:#fff;color:var(--ink);border-color:#E0D8C8}
+.notif-head{color:var(--ink)}
+.notif-item{color:var(--ink)}
+.notif-item .ni{color:var(--gold-ink)}
+#notifArea{display:inline-flex;align-items:center}
+@media(max-width:1020px){#notifArea{order:2;margin-left:auto}#authArea{order:3;margin-left:0}.burger{order:4}}
+@media(max-width:640px){.bell-btn{width:38px;height:38px}.bell-btn .svgic{width:18px;height:18px}}
+
+/* ===== ICON + OVERFLOW + ALIGNMENT pass (Boss 2026-12-05) ===== */
+.sec-head{text-align:center;max-width:680px;margin:0 auto 38px}
+.sec-head h2{border-left:none;padding-left:0}
+.posters .poster:nth-child(odd),.posters .poster:nth-child(even){transform:none}
+.posters .poster:hover{transform:translateY(-5px)}
+.cat-tile.book:nth-child(4n+3){transform:rotate(-1.2deg)}
+.cat-tile.book .bk-name{overflow-wrap:break-word}
+h1,h2,h3,h4,p,button,a,td,th,span{overflow-wrap:break-word}
+.btn{max-width:100%}
+.dash{grid-template-columns:282px minmax(0,1fr)}
+.dash>*{min-width:0}
+.lec-row .lec{flex:1;min-width:0}
+.lec{min-width:0}
+.notif-item>span:last-child{min-width:0}
+.sumrow>*,.price-row>*{min-width:0}
+.ccard .acts .btn{min-width:0}
+.rev-grid{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.vid-grid{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.dl-grid,.exam-grid,.pq-grid{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.cta3{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+.plan-grid{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr))}
+.report-grid{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.results-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+@media(min-width:641px){.course-grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}}
+@media(min-width:901px){.detail-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr)}.live-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.about-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}}
+@media(min-width:821px){.auth-box{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#view-freebook .panel{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:860px){.ln-link{flex:1;min-width:0}}
+@media(max-width:640px){.logo{min-width:0}.logo>span{min-width:0}#brandName{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:32vw}.notif-panel{width:min(320px,88vw)}}
 </style>
 </head>
 <body>
@@ -962,7 +1033,7 @@ header{background:rgba(255,253,248,.96);border-bottom:1px solid var(--line)}
       <h1 id="heroTitle">ঢাকা বিশ্ববিদ্যালয় <span class="hl">ভর্তি প্রস্তুতি</span><br>HSC English + ঢাবি অ্যাডমিশন</h1>
       <p class="sub" id="heroSub">মানবিক বিভাগের শিক্ষার্থীদের আস্থার জায়গা — বেসিক থেকে উদাহরণ দিয়ে English শেখানো হয়, যাতে দুর্বল ছাত্রও দক্ষ হয়ে ওঠে।</p>
       <div class="hero-btns">
-        <button class="btn btn-red" onclick="go('courses')">শেখা শুরু করুন →</button>
+        <button class="btn btn-red" onclick="go('courses')">শেখা শুরু করুন <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
         <a class="btn btn-ghost" id="enrollVideoBtn" href="#" target="_blank" rel="noopener"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 4 14 8-14 8z"/></svg> ভর্তি হওয়ার নিয়ম</a>
       </div>
       <p class="hero-note">শিক্ষক: <b>Mohammad Sakib Uddin</b> (BA, ঢাকা বিশ্ববিদ্যালয়) · অনলাইন + অফলাইন (মোহাম্মদপুর) ব্যাচ</p>
@@ -994,7 +1065,7 @@ header{background:rgba(255,253,248,.96);border-bottom:1px solid var(--line)}
   <div class="wrap">
     <div class="sec-head"><span class="kicker">জনপ্রিয় কোর্স</span><h2>শিক্ষার্থীদের পছন্দের কোর্সগুলো</h2><p>লাইভ ক্লাস, রেকর্ডেড লেকচার, পরীক্ষা আর নোট — সব এক জায়গায়</p></div>
     <div class="course-grid" id="popularGrid"></div>
-    <div style="text-align:center;margin-top:28px"><button class="btn btn-outline" onclick="go('courses')">সব কোর্স দেখুন →</button></div>
+    <div style="text-align:center;margin-top:28px"><button class="btn btn-outline" onclick="go('courses')">সব কোর্স দেখুন <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></div>
   </div>
 </section>
 
@@ -1020,7 +1091,7 @@ header{background:rgba(255,253,248,.96);border-bottom:1px solid var(--line)}
   <div class="wrap">
     <div class="sec-head"><span class="kicker">প্রিমিয়াম সুবিধা</span><h2>লেকচার শিট, নোট ও মডেল টেস্ট</h2><p>স্যারের ব্যাচের শিক্ষার্থীদের জন্য অধ্যায়ভিত্তিক শিট আর পরীক্ষার প্রস্তুতি</p></div>
     <div class="dl-grid" id="noteGridHome"></div>
-    <div style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-outline" onclick="go('downloads')">সব নোট ও শিট দেখুন →</button><button class="btn btn-red" onclick="go('exam')"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> মডেল টেস্ট ও MCQ প্র্যাকটিস</button></div>
+    <div style="text-align:center;margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-outline" onclick="go('downloads')">সব নোট ও শিট দেখুন <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><button class="btn btn-red" onclick="go('exam')"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> মডেল টেস্ট ও MCQ প্র্যাকটিস</button></div>
   </div>
 </section>
 <section class="sec">
@@ -1065,7 +1136,7 @@ header{background:rgba(255,253,248,.96);border-bottom:1px solid var(--line)}
 <main class="view" id="view-detail">
 <section class="sec" style="min-height:70vh;padding-top:36px">
   <div class="wrap">
-    <button class="btn btn-outline btn-sm" onclick="go('courses')" style="margin-bottom:18px">← সব কোর্সে ফিরুন</button>
+    <button class="btn btn-outline btn-sm" onclick="go('courses')" style="margin-bottom:18px"><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg> সব কোর্সে ফিরুন</button>
     <div id="detailWrap"></div>
   </div>
 </section>
@@ -1483,7 +1554,7 @@ header{background:rgba(255,253,248,.96);border-bottom:1px solid var(--line)}
     </div>
 
     <div id="tab-curriculum" style="display:none">
-      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> কারিকুলাম — মডিউল → টপিক → লেকচার</h3>
+      <div class="apanel"><h3><svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg> কারিকুলাম — মডিউল <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> টপিক <svg class="svgic " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg> লেকচার</h3>
         <p class="note">প্রিমিয়াম লেকচার লক থাকে — শুধু ভর্তি হওয়া শিক্ষার্থী দেখতে পায়। <b>ফ্রি</b> টিক দিলে সবাই দেখতে পাবে (ফ্রি ক্লাসের জন্য)। ভিডিও YouTube/Facebook লিংক দিন। সরাসরি ভিডিও ফাইল দিলে তা এই ব্রাউজারেই থাকবে।</p>
         <div class="aform"><div class="full"><label>কোন কোর্সের কারিকুলাম?</label><select id="curCourse" onchange="renderCurriculumAdmin()"></select></div></div>
         <div id="curAdminWrap" style="margin-top:16px"></div>
@@ -2290,7 +2361,7 @@ function renderDetail(){
       const drip=dripLocked(l);
       const open=(l.free||enrolled)&&!drip;
       const done=(_pr.done||[]).includes(l.id);
-      return `<div class="lec-row"><button class="lec ${open?"free":"locked"} ${done?"done":""}" onclick="openLecture('${c.id}','${l.id}')"><span>${done?ic("check-circle"):(drip?ic("clock"):(open?ic("play"):ic("lock")))}</span><span class="lec-t">${esc(l.title)}${l.recorded?` <span class="badge badge-dark">রেকর্ডিং${l.date?" · "+esc(l.date):""}</span>`:""}${drip?` <span class="badge badge-gold">খুলবে: ${esc(fmtDateBn(l.unlockDate))}</span>`:""}</span><span class="lk">${drip?("খুলবে: "+esc(fmtDateBn(l.unlockDate))):(l.free?"ফ্রি":(enrolled?"দেখুন":"লক করা"))}</span></button>${(open&&getSession())?`<button class="done-btn ${done?"on":""}" onclick="toggleLectureDone('${c.id}','${l.id}')">${done?"শেষ ✓":"শেষ করুন"}</button>`:""}</div>`;
+      return `<div class="lec-row"><button class="lec ${open?"free":"locked"} ${done?"done":""}" onclick="openLecture('${c.id}','${l.id}')"><span>${done?ic("check-circle"):(drip?ic("clock"):(open?ic("play"):ic("lock")))}</span><span class="lec-t">${esc(l.title)}${l.recorded?` <span class="badge badge-dark">রেকর্ডিং${l.date?" · "+esc(l.date):""}</span>`:""}${drip?` <span class="badge badge-gold">খুলবে: ${esc(fmtDateBn(l.unlockDate))}</span>`:""}</span><span class="lk">${drip?("খুলবে: "+esc(fmtDateBn(l.unlockDate))):(l.free?"ফ্রি":(enrolled?"দেখুন":"লক করা"))}</span></button>${(open&&getSession())?`<button class="done-btn ${done?"on":""}" onclick="toggleLectureDone('${c.id}','${l.id}')">${done?ic('check')+" শেষ":"শেষ করুন"}</button>`:""}</div>`;
     }).join("")}`).join("")}</div></div>`).join("")||`<div class="empty-note">কারিকুলাম শীঘ্রই যোগ হবে</div>`;
   const recordedList=allLectures(c).filter(l=>l.recorded);
   const recordedHtml=recordedList.length?`<h3 style="margin:20px 0 8px">আগের ক্লাসের রেকর্ডিং</h3>${recordedList.map(l=>{ const open=l.free||enrolled; return `<div class="rec-item"><span>${open?ic("video"):ic("lock")}</span><span class="rt"><b>${esc(l.title)}</b>${l.date?`<br><span style="color:var(--muted);font-size:.85rem">${ic('calendar')} ${esc(l.date)}</span>`:""}</span>${open?`<button class="btn btn-green btn-sm" onclick="openLecture('${c.id}','${l.id}')">${ic('play')} দেখুন</button>`:`<button class="btn btn-outline btn-sm" onclick="buyCourse('${c.id}')">${ic('lock')} ভর্তি হোন</button>`}</div>`; }).join("")}`:"";
@@ -2428,8 +2499,8 @@ function renderCheckout(){
   const payHtml=showManual
     ? `<div class="demo-note" style="background:#E5F4EE;border-color:var(--green);color:#0B4A35">${ic('card')} <b>পেমেন্ট করুন:</b>${s.bkash?`<br>bKash: <b>${esc(s.bkash)}</b>`:""}${s.nagad?`<br>Nagad: <b>${esc(s.nagad)}</b>`:""}${s.cardNote?`<br>${esc(s.cardNote)}`:""}<br>টাকা পাঠিয়ে স্ক্রিনশট WhatsApp-এ পাঠান — তারপর ভর্তি নিশ্চিত হবে।</div>`
     : (s.gwOn&&s.gwType!=="manual")
-    ? `<div class="demo-note">${ic('card')} <b>অনলাইন পেমেন্ট শীঘ্রই চালু হচ্ছে</b> — এখন ভর্তি নিশ্চিত করলে স্যার WhatsApp-এ পেমেন্টের নম্বর পাঠিয়ে দেবেন। <a href="${waLink("আসসালামু আলাইকুম, আমি "+c.name+" কোর্সে ভর্তি হতে চাই। পেমেন্টের নম্বরটি পাঠাবেন?")}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">WhatsApp করুন →</a></div>`
-    : `<div class="demo-note">${ic('card')} <b>পেমেন্টের জন্য WhatsApp করুন</b> — ভর্তি নিশ্চিত করলে স্যার WhatsApp-এ পেমেন্টের নম্বর পাঠিয়ে দেবেন। <a href="${waLink("আসসালামু আলাইকুম, আমি "+c.name+" কোর্সে ভর্তি হতে চাই। পেমেন্টের নম্বরটি পাঠাবেন?")}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">WhatsApp করুন →</a></div>`;
+    ? `<div class="demo-note">${ic('card')} <b>অনলাইন পেমেন্ট শীঘ্রই চালু হচ্ছে</b> — এখন ভর্তি নিশ্চিত করলে স্যার WhatsApp-এ পেমেন্টের নম্বর পাঠিয়ে দেবেন। <a href="${waLink("আসসালামু আলাইকুম, আমি "+c.name+" কোর্সে ভর্তি হতে চাই। পেমেন্টের নম্বরটি পাঠাবেন?")}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">WhatsApp করুন ${ic('arrow-right')}</a></div>`
+    : `<div class="demo-note">${ic('card')} <b>পেমেন্টের জন্য WhatsApp করুন</b> — ভর্তি নিশ্চিত করলে স্যার WhatsApp-এ পেমেন্টের নম্বর পাঠিয়ে দেবেন। <a href="${waLink("আসসালামু আলাইকুম, আমি "+c.name+" কোর্সে ভর্তি হতে চাই। পেমেন্টের নম্বরটি পাঠাবেন?")}" target="_blank" rel="noopener" style="color:var(--green);font-weight:700">WhatsApp করুন ${ic('arrow-right')}</a></div>`;
   $("#checkoutWrap").innerHTML=`
   <div class="panel">
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
@@ -3106,7 +3177,7 @@ window.answerQuiz=function(oi,btn){
   const q=(DB.quiz||[])[quizState.i]; if(!q||btn.disabled) return;
   const btns=[...document.querySelectorAll("#quizWrap .quiz-opt")]; btns.forEach(b=>b.disabled=true);
   if(oi===q.ans){ btn.classList.add("right"); quizState.score++; } else { btn.classList.add("wrong"); if(btns[q.ans]) btns[q.ans].classList.add("right"); }
-  const why=$("#quizWhy"); if(why) why.innerHTML=`<b>ব্যাখ্যা:</b> ${esc(q.why||"")} <button class="btn btn-red btn-sm" style="margin-left:8px" onclick="nextQuiz()">${quizState.i+1>=(DB.quiz||[]).length?"ফলাফল দেখুন":"পরের প্রশ্ন →"}</button>`;
+  const why=$("#quizWhy"); if(why) why.innerHTML=`<b>ব্যাখ্যা:</b> ${esc(q.why||"")} <button class="btn btn-red btn-sm" style="margin-left:8px" onclick="nextQuiz()">${quizState.i+1>=(DB.quiz||[]).length?"ফলাফল দেখুন":"পরের প্রশ্ন"} ${ic('arrow-right')}</button>`;
 };
 window.nextQuiz=function(){ quizState.i++; if(quizState.i>=(DB.quiz||[]).length){ quizState.done=true; if(!quizState.recorded){ quizState.recorded=true; recordAttempt("MCQ প্র্যাকটিস",quizState.score,(DB.quiz||[]).length); } } renderQuiz(); };
 window.restartQuiz=function(){ quizState={i:0,score:0,done:false,recorded:false}; renderQuiz(); };
@@ -3544,7 +3615,7 @@ function buildNotifs(){
 function renderNotif(){
   const area=$("#notifArea"); if(!area) return;
   const sess=getSession();
-  if(!sess){ area.innerHTML=""; return; }
+  if(!sess){ area.innerHTML=`<span class="bell-wrap"><button class="bell-btn" onclick="toggleNotifPanel()" aria-label="নোটিফিকেশন">${ic('bell')}</button><span class="notif-panel" id="notifPanel"><span class="notif-head"><span>নোটিফিকেশন</span></span><span class="notif-item" onclick="go('login')"><span class="ni">${ic('key')}</span><span>নোটিফিকেশন দেখতে লগইন করুন</span></span></span></span>`; return; }
   const seen=(getSeen()[sess.mobile])||[];
   const list=buildNotifs();
   const unread=list.filter(n=>!seen.includes(n.key)).length;
