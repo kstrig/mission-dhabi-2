@@ -5110,25 +5110,25 @@ window.addEventListener("hashchange",()=>{ if(location.hash==="#sir-admin") open
 .rm-ticks{margin:14px 0 0;padding:0;list-style:none}.rm-ticks li{margin:6px 0}.rm-ticks li:before{content:"✓ ";color:#7dffb0;font-weight:900}
 .rm-sticky{position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(20,8,10,.96);color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 -6px 24px rgba(0,0,0,.3)}
 .rm-sticky .rm-btn{padding:11px 24px}
-.rm-wa-bubble{position:fixed;right:86px;bottom:96px;z-index:901;background:#fff;color:#123;border-radius:16px;padding:9px 14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:rmFloat 2.4s ease-in-out infinite}
+.wa-fab{bottom:96px!important;z-index:902!important}.sup-widget{bottom:96px!important}.rm-wa-bubble{position:fixed;right:86px;bottom:108px;z-index:901;background:#fff;color:#123;border-radius:16px;padding:9px 14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:rmFloat 2.4s ease-in-out infinite}
 @keyframes rmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .rm-modal{position:fixed;inset:0;z-index:1200;background:rgba(8,10,14,.86);display:none;align-items:center;justify-content:center;padding:14px}
 .rm-modal.on{display:flex}
-.rm-box{background:#fff;color:#17202b;border-radius:20px;max-width:880px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.rm-box{background:#fff;color:#17202b;color-scheme:light;border-radius:20px;max-width:880px;width:100%;max-height:92vh;overflow:auto;padding:22px}
 .rm-box input,.rm-box select{width:100%;padding:12px;border:2px solid #c9d2dc;border-radius:12px;margin:5px 0 12px;font-size:1rem;box-sizing:border-box}
 .rm-box input.rm-bad{border-color:#d92d20;background:#fff5f5}
 .rm-err{color:#d92d20;font-weight:700;display:none;margin:-6px 0 10px}
-.rm-plist button{display:block;width:100%;text-align:left;padding:11px 14px;margin:6px 0;border:2px solid #e3e8ef;border-radius:12px;background:#fff;cursor:pointer;font-size:1rem}
-.rm-plist button.on{border-color:#0b9d5c;background:#e9f9f1;font-weight:800}
+.rm-plist button{display:block;width:100%;text-align:left;padding:11px 14px;margin:6px 0;border:2px solid #e3e8ef;border-radius:12px;background:#fff;color:#17202b;cursor:pointer;font-size:1rem;font-family:inherit}
+.rm-plist button.on{border-color:#0b9d5c;background:#e9f9f1;color:#0b3d26;font-weight:800}
 .rm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.rm-tabs button{padding:10px 18px;border-radius:999px;border:2px solid #c9d2dc;background:#fff;cursor:pointer;font-weight:800}
+.rm-tabs button{padding:10px 18px;border-radius:999px;border:2px solid #c9d2dc;background:#fff;color:#17202b;cursor:pointer;font-weight:800;font-family:inherit}
 .rm-tabs button.on{background:#7e1b22;color:#fff;border-color:#7e1b22}
 .rm-pane{border:2px solid #e3e8ef;border-radius:16px;padding:18px;margin-bottom:18px;background:rgba(255,255,255,.92);color:#17202b}
-@media(max-width:640px){.rm-wa-bubble{right:16px;bottom:150px}.rm-sticky{font-size:.9rem}}
+@media(max-width:640px){.rm-wa-bubble{right:16px;bottom:164px}.wa-fab{bottom:96px!important}.sup-widget{bottom:96px!important}.rm-sticky{font-size:.9rem}}
 </style>
 <div class="rm-modal" id="rmDemoModal"><div class="rm-box">
 <div style="display:flex;justify-content:space-between;align-items:center"><h3 id="rmDemoTitle" style="margin:0">ফ্রি ডেমো ক্লাস</h3><button class="rm-btn rm-white" style="border:2px solid #ddd" onclick="rmClose('rmDemoModal')">বন্ধ করুন</button></div>
-<div id="rmDemoPlayer" style="margin:14px 0;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"></div>
+<div id="rmDemoPlayer" style="margin:14px 0;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"></div><div id="rmDemoFb"></div>
 <div id="rmDemoName" style="font-weight:800;font-size:1.1rem"></div>
 <div class="rm-row"><button class="rm-btn rm-white" style="border:2px solid #ddd" onclick="rmDemoMove(-1)">← আগের ক্লাস</button>
 <button class="rm-btn rm-white" style="border:2px solid #ddd" onclick="rmDemoMove(1)">পরের ক্লাস →</button>
@@ -5166,10 +5166,10 @@ function B(){return window.__rmBridge||{}} function db(){try{return B().getDB()}
 function settings(){var d=db();if(!d)return{};d.settings=d.settings||{};if(!d.settings.roadmap){d.settings.roadmap={offerOn:true,offerTitle:"স্পেশাল অফার",offerEnd:new Date(Date.now()+15*864e5).toISOString().slice(0,16),giftOn:true,expiryDays:180,fbGroupUrl:"",bkashType:"Personal"};try{save()}catch(e){}}return d.settings.roadmap}
 function courses(){var d=db();return (d&&d.courses||[]).filter(function(c){return !c.hidden})}
 function bundleCourse(){var cs=courses();return cs.find(function(c){return (c.bundleIds||[]).length})||cs.find(function(c){return /full/i.test(c.name||"")})||cs.find(function(c){return Number(c.price)>0})||cs[0]}
-function lectures(c){var out=[];(c.modules||[]).forEach(function(m){(m.lectures||[]).forEach(function(l){out.push({course:c,module:m.title||"",lec:l})})});return out}
+function lectures(c){var out=[];(c.modules||[]).forEach(function(m){(m.lectures||[]).forEach(function(l){out.push({course:c,module:m.title||"",lec:l})});(m.topics||[]).forEach(function(t){(t.lectures||[]).forEach(function(l){out.push({course:c,module:m.title||"",lec:l})})})});return out}
 function demoList(){var out=[];courses().forEach(function(c){lectures(c).forEach(function(x){if(x.lec.free||x.lec.demo||x.lec.isFree)out.push(x)})});
  if(!out.length){courses().forEach(function(c){var l=lectures(c);if(l.length)out.push(l[0])})}
- var d=db();(d&&d.videos||[]).slice(0,4).forEach(function(v){out.push({course:{name:"ফ্রি লাইভ ক্লাস"},module:"",lec:{title:v.title,url:v.url||v.link||""}})});
+ var d=db();(d&&d.videos||[]).slice(0,4).forEach(function(v){out.push({course:{name:"ফ্রি লাইভ ক্লাস"},module:"",lec:{title:v.title,url:v.url||v.link||"",id:v.id,thumb:v.thumb||""}})});
  return out.slice(0,12)}
 function remain(){var end=new Date(settings().offerEnd).getTime();var ms=Math.max(0,end-Date.now());var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return bn(h)+":"+bn(String(m).padStart(2,"0"))+":"+bn(String(s).padStart(2,"0"))}
 window.rmClose=function(id){var e=document.getElementById(id);if(e)e.classList.remove("on");if(id==="rmDemoModal"){var p=$("#rmDemoPlayer");if(p)p.innerHTML=""}};
@@ -5181,7 +5181,7 @@ function offerHtml(){var c=bundleCourse();if(!c||!settings().offerOn)return"";va
  return '<section class="rm-offer" id="rmOffer"><div class="rm-card">'
  +'<span class="rm-badge">'+esc2(settings().offerTitle)+'</span> '+((c.bundleIds||[]).length?'<span class="rm-badge rm-bundle">বান্ডেল · '+bn((c.bundleIds.length+1))+'টি কোর্স একসাথে</span>':'')
  +'<h2 style="margin:12px 0 4px;font-size:clamp(1.4rem,4vw,2rem)">'+esc2(c.name)+'</h2>'
- +'<div>'+(students?bn(students.toLocaleString("en-IN"))+' জন এনরোল করেছে · ':'')+bn(totalLec)+'টি ক্লাস</div>'
+ +((students||totalLec)?'<div>'+(students?bn(students.toLocaleString("en-IN"))+' জন এনরোল করেছে':'')+(students&&totalLec?' · ':'')+(totalLec?bn(totalLec)+'টি ক্লাস':'')+'</div>':'')
  +'<div style="margin-top:10px">অফার শেষ হতে বাকি</div><div class="rm-count" data-rm-count>'+remain()+'</div>'
  +'<div><span class="rm-price">'+tk(price)+'</span>'+(old?'<span class="rm-old">'+tk(old)+'</span>':'')+'</div>'
  +(saveAmt?'<span class="rm-save">আপনি বাঁচাচ্ছেন '+tk(saveAmt)+' ('+bn(pct)+'% ছাড়)</span>':'')
@@ -5201,7 +5201,7 @@ function embed(url){url=String(url||"");var m=url.match(/(?:youtube\.com\/(?:wat
  return '<div style="color:#fff;padding:30px;text-align:center">ভিডিও লিংক শীঘ্রই যোগ হবে</div>'}
 function demoRender(){var list=demoList();if(!list.length)return;demoIdx=Math.max(0,Math.min(demoIdx,list.length-1));var x=list[demoIdx];
  $("#rmDemoTitle").textContent="ফ্রি ডেমো ক্লাস ("+bn(demoIdx+1)+"/"+bn(list.length)+")";
- $("#rmDemoPlayer").innerHTML=embed(x.lec.url||x.lec.video||x.lec.link);
+ var _u=String(x.lec.url||x.lec.video||x.lec.link||"");$("#rmDemoPlayer").innerHTML=embed(_u);var _fb=$("#rmDemoFb");if(_fb){if(/facebook\.com|fb\.watch/.test(_u)){var _th="";try{_th=(window.cleanThumbFor?cleanThumbFor(x.lec):"")||x.lec.thumb||""}catch(e){_th=x.lec.thumb||""}_fb.innerHTML='<div style="display:flex;gap:12px;align-items:center;background:#1B2430;color:#fff;border-radius:14px;padding:12px;margin:0 0 14px">'+(_th?'<img src="'+esc2(_th)+'" alt="" style="width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;flex:none">':"")+'<div><a href="'+esc2(_u)+'" target="_blank" rel="noopener" style="display:inline-block;background:#B02A30;color:#fff;font-weight:800;border-radius:999px;padding:11px 22px;text-decoration:none">Facebook-এ ক্লাসটি দেখুন</a><p style="margin:8px 0 0;font-size:.92rem">ভিডিও এখানে না চললে বোতামে ক্লিক করে Facebook-এ দেখুন</p></div></div>'}else _fb.innerHTML=""}
  $("#rmDemoName").innerHTML='<span style="color:#b8860b;font-size:.9rem">'+esc2(x.course.name)+'</span><br>'+esc2(x.lec.title||"ডেমো ক্লাস");
  $("#rmDemoList").innerHTML=list.map(function(y,i){return '<button class="'+(i===demoIdx?"on":"")+'" onclick="rmDemoGo('+i+')">'+esc2(y.course.name)+" — "+esc2(y.lec.title||"ক্লাস")+(i===demoIdx?' <b style="color:#0b9d5c">এখন চলছে</b>':'')+"</button>"}).join("")}
 window.rmDemoOpen=function(){demoIdx=0;$("#rmDemoModal").classList.add("on");demoRender()};
