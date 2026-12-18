@@ -5294,5 +5294,152 @@ new MutationObserver(function(){mount(false)}).observe(document.body,{childList:
 mount(false);
 })();
 </script>
+<!-- ===== quranpori live-tour layer 2026-12-18 ===== -->
+<style>
+.rm-marquee{background:linear-gradient(90deg,#8f1016,#c0161d,#8f1016);color:#fff;overflow:hidden;white-space:nowrap;cursor:pointer;font-weight:800;padding:9px 0;position:relative;z-index:60}
+.rm-marquee .rm-track{display:inline-block;animation:rmScroll 22s linear infinite;padding-left:100%}
+@keyframes rmScroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.rm-compare{max-width:980px;margin:18px auto;padding:0 16px}
+.rm-compare .rm-cmp{background:rgba(255,255,255,.94);color:#17202b;border:2px solid #e3e8ef;border-radius:18px;padding:20px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;text-align:center}
+.rm-compare .rm-cmp div{flex:1;min-width:140px}.rm-compare b{font-size:1.35rem}
+.rm-free{max-width:1180px;margin:26px auto;padding:0 16px}
+.rm-free-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.rm-free-card{background:rgba(255,255,255,.94);color:#17202b;border:2px solid #e3e8ef;border-radius:18px;padding:18px;position:relative}
+.rm-free-badge{position:absolute;top:12px;right:12px;background:#0b9d5c;color:#fff;font-weight:800;border-radius:999px;padding:4px 12px;font-size:.85rem}
+.rm-paystrip{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.rm-paystrip span{background:#fff;color:#17202b;font-weight:800;border-radius:10px;padding:7px 14px}
+@media(max-width:640px){
+ html,body{overflow-x:hidden}
+ .rm-card{padding:18px}.rm-sticky{flex-wrap:wrap;padding:8px 12px}.rm-sticky .rm-btn{padding:10px 18px}
+ .rm-box{padding:16px;max-height:94vh}.rm-row .rm-btn{flex:1;text-align:center}
+ .rm-free-grid{grid-template-columns:1fr}.rm-compare .rm-cmp{flex-direction:column}
+ .rm-wa-bubble{max-width:62vw}
+ table{display:block;overflow-x:auto;max-width:100%}
+ .dash,.detail-grid,.checkout-grid{grid-template-columns:1fr!important}
+}
+</style>
+<div class="rm-modal" id="rmPopupModal"><div class="rm-box" style="max-width:480px;text-align:center">
+<h3 style="margin-top:0;font-size:1.5rem">সীমিত সময়ের অফার!</h3>
+<p id="rmPopupText"></p>
+<div class="rm-count" style="color:#b02a30" data-rm-count></div>
+<button class="rm-btn rm-green" style="width:100%" onclick="rmClose('rmPopupModal');rmEnroll()">এনরোল করুন</button>
+<button class="rm-btn rm-white" style="width:100%;margin-top:10px;border:2px solid #ddd" onclick="rmClose('rmPopupModal')">পরে দেখব</button>
+</div></div>
+<script>
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)}
+function B(){return window.__rmBridge||{}} function db(){try{return B().getDB()}catch(e){return null}}
+function esc2(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function tk(n){return "৳"+bn(Number(n||0).toLocaleString("en-IN"))}
+function settings(){var d=db();if(!d||!d.settings)return{};d.settings.roadmap=d.settings.roadmap||{};var s=d.settings.roadmap;
+ if(s.popupOn===undefined)s.popupOn=true;if(s.popupDelay===undefined)s.popupDelay=12;
+ if(s.officeAddress===undefined)s.officeAddress="মোহাম্মদপুর, ঢাকা";if(s.mapUrl===undefined)s.mapUrl="";return s}
+function courses(){var d=db();return (d&&d.courses||[]).filter(function(c){return !c.hidden})}
+function bundleCourse(){var cs=courses();return cs.find(function(c){return (c.bundleIds||[]).length})||cs.find(function(c){return /full/i.test(c.name||"")})||cs.find(function(c){return Number(c.price)>0})||cs[0]}
+function remain(){var end=new Date(settings().offerEnd).getTime();var ms=Math.max(0,end-Date.now());var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return bn(h)+":"+bn(String(m).padStart(2,"0"))+":"+bn(String(s).padStart(2,"0"))}
+function lectures(c){var out=[];(c.modules||[]).forEach(function(m){(m.lectures||[]).forEach(function(l){out.push({course:c,lec:l})});(m.topics||[]).forEach(function(t){(t.lectures||[]).forEach(function(l){out.push({course:c,lec:l})})})});return out}
+function freeList(){var out=[];courses().forEach(function(c){lectures(c).forEach(function(x){if(x.lec.free||x.lec.demo||x.lec.isFree)out.push(x)})});
+ var d=db();(d&&d.videos||[]).forEach(function(v){out.push({course:{name:"ফ্রি লাইভ ক্লাস"},lec:{title:v.title,url:v.url||v.link||""}})});
+ var seen={},res=[];out.forEach(function(x){var k=(x.lec.title||"")+"|"+(x.lec.url||"");if(!seen[k]){seen[k]=1;res.push(x)}});return res.slice(0,6)}
+function marquee(){if(document.getElementById("rmMarquee")||!settings().offerOn)return;var c=bundleCourse();if(!c)return;
+ var bar=document.createElement("div");bar.id="rmMarquee";bar.className="rm-marquee";bar.title="অফার দেখুন";
+ bar.onclick=function(){var o=document.getElementById("rmOffer");if(o)o.scrollIntoView({behavior:"smooth"})};
+ var msg="🔥 "+esc2(settings().offerTitle||"স্পেশাল অফার")+" — "+esc2(c.name)+" মাত্র "+tk(c.price)+(c.oldPrice?" (আগে "+tk(c.oldPrice)+")":"")+" · অফার শেষ হতে বাকি ";
+ bar.innerHTML='<span class="rm-track">'+msg+'<span data-rm-count>'+remain()+'</span> &nbsp;•&nbsp; '+msg+'<span data-rm-count>'+remain()+'</span></span>';
+ document.body.insertBefore(bar,document.body.firstChild)}
+function compare(){var offer=document.getElementById("rmOffer");if(!offer||document.getElementById("rmCompare"))return;var c=bundleCourse();if(!c)return;
+ var parts=(c.bundleIds||[]).map(function(id){return courses().find(function(x){return x.id===id})}).filter(Boolean);
+ var separate=parts.length?parts.reduce(function(a,x){return a+Number(x.price||0)},0)+0:Number(c.oldPrice||0);
+ if(!separate||separate<=Number(c.price))return;
+ var sec=document.createElement("section");sec.className="rm-compare";sec.id="rmCompare";
+ sec.innerHTML='<div class="rm-cmp"><div>আলাদা কিনলে<br><b><s>'+tk(separate)+'</s></b></div><div>বান্ডেলে<br><b style="color:#0b9d5c">'+tk(c.price)+'</b></div><div>আপনার সাশ্রয়<br><b style="color:#b02a30">'+tk(separate-Number(c.price))+'</b></div></div>';
+ offer.parentNode.insertBefore(sec,offer.nextSibling)}
+function freeCards(){var anchor=document.getElementById("rmCompare")||document.getElementById("rmOffer");
+ if(!anchor||document.getElementById("rmFreeCards"))return;var list=freeList();if(!list.length)return;
+ var sec=document.createElement("section");sec.className="rm-free";sec.id="rmFreeCards";
+ sec.innerHTML='<h2 style="text-align:center">ফ্রি ক্লাস — আগে দেখুন, তারপর ভর্তি হোন</h2><div class="rm-free-grid">'
+ +list.map(function(x,i){return '<div class="rm-free-card"><span class="rm-free-badge">ফ্রি দেখুন</span><div style="color:#b8860b;font-weight:700;font-size:.9rem">'+esc2(x.course.name)+'</div><h3 style="margin:8px 0">'+esc2(x.lec.title||"ফ্রি ক্লাস")+'</h3><button class="rm-btn rm-green" onclick="rmDemoOpen();rmDemoGo('+i+')">▶ ফ্রি দেখুন</button></div>'}).join("")
+ +'</div><p style="text-align:center;opacity:.85">বাকি ক্লাসগুলো 🔒 এনরোল করলে দেখা যাবে</p>';
+ anchor.parentNode.insertBefore(sec,anchor.nextSibling)}
+function giftExpand(){var box=document.querySelector("#rmGiftModal .rm-box");if(!box||document.getElementById("rmGiftConfirm"))return;
+ var submit=box.querySelector("button.rm-green");var extra=document.createElement("div");
+ extra.innerHTML='<label>মোবাইল নম্বর আবার লিখুন (নিশ্চিত করুন)</label><input id="rmGiftConfirm" placeholder="01XXXXXXXXX"><div class="rm-err" id="rmGiftConfirmErr">দুইবারের নম্বর মেলেনি।</div>'
+ +'<label>শুভেচ্ছা বার্তা (ঐচ্ছিক)</label><input id="rmGiftMsg" placeholder="যেমন: শুভ জন্মদিন!">'
+ +'<label>আপনার নাম</label><input id="rmGiftSender" placeholder="নাম লিখুন">'
+ +'<label style="display:flex;gap:8px;align-items:center;margin:6px 0 12px"><input type="checkbox" id="rmGiftShowName" checked style="width:auto;margin:0"> আমার নাম দেখান</label>'
+ +'<label>আপনার মোবাইল নম্বর</label><input id="rmGiftSenderMobile" placeholder="01XXXXXXXXX">'
+ +'<label>কুপন কোড (ঐচ্ছিক)</label><input id="rmGiftCoupon" placeholder="কুপন থাকলে লিখুন">'
+ +'<p style="color:#667">যাকে উপহার দিচ্ছেন, তিনি দাম দেখতে পাবেন না।</p>';
+ box.insertBefore(extra,submit);
+ var old=window.rmGiftSubmit;
+ window.rmGiftSubmit=function(){var mob=document.getElementById("rmGiftMobile").value.replace(/\D/g,"").slice(-11);
+  var conf=document.getElementById("rmGiftConfirm").value.replace(/\D/g,"").slice(-11);
+  var err=document.getElementById("rmGiftConfirmErr");var bad=mob!==conf;
+  document.getElementById("rmGiftConfirm").classList.toggle("rm-bad",bad);err.style.display=bad?"block":"none";if(bad)return;
+  old();
+  try{var buys=B().getPurchases?B().getPurchases():[];var last=buys[buys.length-1];
+   if(last&&last.gift){last.giftMessage=document.getElementById("rmGiftMsg").value.trim();
+    last.senderName=document.getElementById("rmGiftShowName").checked?document.getElementById("rmGiftSender").value.trim():"";
+    last.senderMobile=document.getElementById("rmGiftSenderMobile").value.replace(/\D/g,"").slice(-11);
+    last.couponCode=document.getElementById("rmGiftCoupon").value.trim().toUpperCase();
+    if(B().setPurchases)B().setPurchases(buys)}}catch(e){}}}
+function checkoutExpand(){var co=document.getElementById("checkoutWrap");
+ if(!co||!co.innerHTML.trim()||document.getElementById("rmCoExtra"))return;
+ var div=document.createElement("div");div.id="rmCoExtra";
+ div.innerHTML='<div style="background:rgba(255,255,255,.94);color:#17202b;border:2px solid #e3e8ef;border-radius:16px;padding:18px;margin:14px 0">'
+ +'<label style="font-weight:800">মোবাইলের দেশের কোড</label>'
+ +'<select id="rmCountry" style="width:100%;padding:12px;border:2px solid #c9d2dc;border-radius:12px;margin:6px 0 12px">'
+ +'<option value="+880" selected>🇧🇩 বাংলাদেশ (+880)</option><option value="+966">🇸🇦 সৌদি আরব (+966)</option><option value="+971">🇦🇪 দুবাই/UAE (+971)</option><option value="+974">🇶🇦 কাতার (+974)</option><option value="+965">🇰🇼 কুয়েত (+965)</option><option value="+968">🇴🇲 ওমান (+968)</option><option value="+973">🇧🇭 বাহরাইন (+973)</option><option value="+60">🇲🇾 মালয়েশিয়া (+60)</option><option value="+65">🇸🇬 সিঙ্গাপুর (+65)</option><option value="+44">🇬🇧 যুক্তরাজ্য (+44)</option><option value="+1">🇺🇸 আমেরিকা (+1)</option><option value="+39">🇮🇹 ইতালি (+39)</option></select>'
+ +'<label style="font-weight:800">ইমেইল (আবশ্যক)</label>'
+ +'<input id="rmCoEmail" type="email" placeholder="you@example.com" style="width:100%;padding:12px;border:2px solid #c9d2dc;border-radius:12px;margin:6px 0 6px;box-sizing:border-box">'
+ +'<div class="rm-err" id="rmCoEmailErr">সঠিক ইমেইল দিন।</div>'
+ +'<p style="color:#b02a30;font-weight:700;margin:6px 0 0">প্রবাসী বা বাংলাদেশের বাইরে থাকলে ইমেইলটি অবশ্যই দিন — ওটা দিয়েই লগইন করবেন।</p></div>';
+ co.appendChild(div);
+ var email=document.getElementById("rmCoEmail");
+ function validate(){var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+  email.classList.toggle("rm-bad",!ok&&email.value.length>0);
+  document.getElementById("rmCoEmailErr").style.display=(!ok&&email.value.length>0)?"block":"none";
+  co.querySelectorAll("button").forEach(function(b){if(/পেমেন্ট|অর্ডার|ভর্তি|কিনুন/.test(b.textContent)){b.disabled=!ok;b.style.opacity=ok?"":".55"}})}
+ email.addEventListener("input",validate);validate()}
+function footerStrip(){var f=document.querySelector("footer");if(!f||document.getElementById("rmPayStrip"))return;
+ var s=settings();var div=document.createElement("div");div.id="rmPayStrip";div.style.cssText="max-width:1180px;margin:0 auto;padding:0 16px 22px";
+ div.innerHTML='<div class="rm-paystrip"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>Card</span><span>SSLCommerz</span></div>'
+ +'<p style="margin-top:14px">অফিস: '+esc2(s.officeAddress||"মোহাম্মদপুর, ঢাকা")
+ +(s.mapUrl?' · <a href="'+esc2(s.mapUrl)+'" target="_blank" rel="noopener" style="color:#ffd166">মানচিত্রে দেখুন</a>'
+ :' · <a href="https://www.google.com/maps/search/'+encodeURIComponent(s.officeAddress||"Mohammadpur Dhaka")+'" target="_blank" rel="noopener" style="color:#ffd166">মানচিত্রে দেখুন</a>')+'</p>';
+ f.appendChild(div)}
+function waPrefill(){document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+ if(a.href.indexOf("text=")===-1)a.href=a.href+(a.href.indexOf("?")===-1?"?":"&")+"text="+encodeURIComponent("আসসালামু আলাইকুম স্যার, Mission ঢাবি কোর্স সম্পর্কে জানতে চাই।")})}
+function adminExtra(){var pane=document.getElementById("tab-roadmap");
+ if(!pane||document.getElementById("rmSetPopup"))return;var s=settings();
+ var div=document.createElement("div");
+ div.innerHTML='<h3 style="margin-top:20px">অফার পপআপ ও অফিস</h3>'
+ +'<label><input type="checkbox" id="rmSetPopup" '+(s.popupOn?"checked":"")+'> অফার পপআপ চালু</label><br>'
+ +'<label>পপআপ কত সেকেন্ড পরে আসবে</label><input id="rmSetPopupDelay" type="number" value="'+Number(s.popupDelay||12)+'">'
+ +'<label>অফিসের ঠিকানা</label><input id="rmSetOffice" value="'+esc2(s.officeAddress||"")+'">'
+ +'<label>মানচিত্রের লিংক (Google Maps)</label><input id="rmSetMap" value="'+esc2(s.mapUrl||"")+'">'
+ +'<button class="rm-btn rm-green" onclick="rmPopupSave()">সেভ করুন</button>';
+ pane.appendChild(div)}
+window.rmPopupSave=function(){var s=settings();s.popupOn=document.getElementById("rmSetPopup").checked;
+ s.popupDelay=Number(document.getElementById("rmSetPopupDelay").value||12);
+ s.officeAddress=document.getElementById("rmSetOffice").value.trim();
+ s.mapUrl=document.getElementById("rmSetMap").value.trim();
+ try{if(B().save)B().save()}catch(e){}
+ var ps=document.getElementById("rmPayStrip");if(ps)ps.remove();footerStrip();
+ if(B().toast)B().toast("পপআপ ও অফিস সেটিংস সেভ হয়েছে")};
+function popup(){if(!settings().offerOn||settings().popupOn===false)return;
+ try{if(sessionStorage.getItem("rmPopupSeen"))return}catch(e){}
+ setTimeout(function(){try{if(sessionStorage.getItem("rmPopupSeen"))return;sessionStorage.setItem("rmPopupSeen","1")}catch(e){}
+  var c=bundleCourse();if(!c)return;
+  document.getElementById("rmPopupText").innerHTML=esc2(c.name)+" — মাত্র <b>"+tk(c.price)+"</b>"+(c.oldPrice?" (<s>"+tk(c.oldPrice)+"</s>)":"");
+  document.getElementById("rmPopupModal").classList.add("on")},Math.max(1,Number(settings().popupDelay||12))*1000)}
+function mount(){marquee();compare();freeCards();giftExpand();checkoutExpand();footerStrip();waPrefill();adminExtra()}
+new MutationObserver(function(){mount()}).observe(document.body,{childList:true,subtree:true});
+mount();popup();
+setInterval(function(){document.querySelectorAll("[data-rm-count]").forEach(function(e){e.textContent=remain()})},1000);
+})();
+</script>
 </body>
 </html>
