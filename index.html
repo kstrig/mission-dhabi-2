@@ -2777,7 +2777,7 @@ function getSession(){ try{ return JSON.parse(localStorage.getItem(LS_SES)); }ca
 function setSession(s){ if(s) localStorage.setItem(LS_SES,JSON.stringify(s)); else localStorage.removeItem(LS_SES); renderAuth(); }
 function getPurchases(){ try{ return JSON.parse(localStorage.getItem(LS_BUY))||[]; }catch(e){ return []; } }
 function setPurchases(a){ localStorage.setItem(LS_BUY,JSON.stringify(a)); }
-function isEnrolled(courseId){ const s=getSession(); if(!s) return false; const _tc=DB.courses.find(x=>x.id===courseId); if(_tc&&_tc.trial) return true; return getPurchases().some(p=>p.mobile===s.mobile&&p.status!=="cancelled"&&(p.courseId===courseId||(p.bundleIds||[]).includes(courseId))); }
+function isEnrolled(courseId){ const s=getSession(); if(!s) return false; const _tc=DB.courses.find(x=>x.id===courseId); if(_tc&&_tc.trial) return true; return getPurchases().some(p=>p.mobile===s.mobile&&["accepted","shipped","active","approved"].includes(p.status)&&(!p.access_expires_at||new Date(p.access_expires_at)>new Date())&&(p.courseId===courseId||(p.bundleIds||[]).includes(courseId))); }
 function getProg(){ try{ return JSON.parse(localStorage.getItem(LS_PROG))||{}; }catch(e){ return {}; } }
 function setProg(p){ localStorage.setItem(LS_PROG,JSON.stringify(p)); }
 function myProg(courseId){ const s=getSession(); if(!s) return {done:[],last:"",lastAt:0}; const all=getProg(); const mine=all[s.mobile]||{}; return mine[courseId]||{done:[],last:"",lastAt:0}; }
@@ -5055,6 +5055,7 @@ window.notifGo=function(key,fn){
 };
 document.addEventListener("click",function(e){ if(!e.target.closest(".bell-wrap")){ const p=$("#notifPanel"); if(p) p.classList.remove("open"); } });
 
+window.__rmBridge={getDB:function(){return DB},save:save,getPurchases:getPurchases,setPurchases:setPurchases,getSession:getSession,isEnrolled:isEnrolled,openCheckout:openCheckout,go:go,toast:toast,requireLogin:requireLogin};
 /* ===== Init ===== */
 $("#yr").textContent=en2bn(new Date().getFullYear());
 renderAll();
@@ -5091,6 +5092,206 @@ window.addEventListener("hashchange",()=>{ if(location.hash==="#sir-admin") open
   tag();
   new MutationObserver(function(){ tag(); }).observe(document.body,{childList:true,subtree:true});
 })();
+})();
+</script>
+<!-- ===== Roadmap 2026-12-18: PDF + quranpori video layer ===== -->
+<style>
+.rm-offer{max-width:980px;margin:26px auto;padding:0 16px}
+.rm-card{background:linear-gradient(135deg,#4a0d12,#7e1b22 55%,#5c1016);color:#fff7e8;border-radius:22px;padding:26px;box-shadow:0 18px 44px rgba(0,0,0,.28);position:relative;overflow:hidden}
+.rm-badge{display:inline-block;background:#f5b301;color:#3a2400;font-weight:800;padding:5px 14px;border-radius:999px;font-size:.85rem}
+.rm-bundle{background:#0b7a4b;color:#fff}
+.rm-count{font-size:clamp(1.5rem,5vw,2.4rem);font-weight:900;letter-spacing:1px;margin:8px 0}
+.rm-price{font-size:2.2rem;font-weight:900;color:#ffd166}
+.rm-old{text-decoration:line-through;opacity:.75;font-size:1.2rem;margin-left:10px}
+.rm-save{display:inline-block;background:#ff5d8f;color:#fff;font-weight:800;border-radius:999px;padding:5px 14px;margin:8px 0}
+.rm-btn{display:inline-block;border:0;cursor:pointer;font-weight:800;border-radius:999px;padding:14px 28px;font-size:1.05rem;text-decoration:none}
+.rm-green{background:#0b9d5c;color:#fff}.rm-white{background:#fff;color:#5c1016}.rm-ghost{background:transparent;color:#ffd166;border:2px solid #ffd166}
+.rm-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.rm-ticks{margin:14px 0 0;padding:0;list-style:none}.rm-ticks li{margin:6px 0}.rm-ticks li:before{content:"✓ ";color:#7dffb0;font-weight:900}
+.rm-sticky{position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(20,8,10,.96);color:#fff;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px;box-shadow:0 -6px 24px rgba(0,0,0,.3)}
+.rm-sticky .rm-btn{padding:11px 24px}
+.rm-wa-bubble{position:fixed;right:86px;bottom:96px;z-index:901;background:#fff;color:#123;border-radius:16px;padding:9px 14px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:rmFloat 2.4s ease-in-out infinite}
+@keyframes rmFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.rm-modal{position:fixed;inset:0;z-index:1200;background:rgba(8,10,14,.86);display:none;align-items:center;justify-content:center;padding:14px}
+.rm-modal.on{display:flex}
+.rm-box{background:#fff;color:#17202b;border-radius:20px;max-width:880px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.rm-box input,.rm-box select{width:100%;padding:12px;border:2px solid #c9d2dc;border-radius:12px;margin:5px 0 12px;font-size:1rem;box-sizing:border-box}
+.rm-box input.rm-bad{border-color:#d92d20;background:#fff5f5}
+.rm-err{color:#d92d20;font-weight:700;display:none;margin:-6px 0 10px}
+.rm-plist button{display:block;width:100%;text-align:left;padding:11px 14px;margin:6px 0;border:2px solid #e3e8ef;border-radius:12px;background:#fff;cursor:pointer;font-size:1rem}
+.rm-plist button.on{border-color:#0b9d5c;background:#e9f9f1;font-weight:800}
+.rm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.rm-tabs button{padding:10px 18px;border-radius:999px;border:2px solid #c9d2dc;background:#fff;cursor:pointer;font-weight:800}
+.rm-tabs button.on{background:#7e1b22;color:#fff;border-color:#7e1b22}
+.rm-pane{border:2px solid #e3e8ef;border-radius:16px;padding:18px;margin-bottom:18px;background:rgba(255,255,255,.92);color:#17202b}
+@media(max-width:640px){.rm-wa-bubble{right:16px;bottom:150px}.rm-sticky{font-size:.9rem}}
+</style>
+<div class="rm-modal" id="rmDemoModal"><div class="rm-box">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3 id="rmDemoTitle" style="margin:0">ফ্রি ডেমো ক্লাস</h3><button class="rm-btn rm-white" style="border:2px solid #ddd" onclick="rmClose('rmDemoModal')">বন্ধ করুন</button></div>
+<div id="rmDemoPlayer" style="margin:14px 0;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden"></div>
+<div id="rmDemoName" style="font-weight:800;font-size:1.1rem"></div>
+<div class="rm-row"><button class="rm-btn rm-white" style="border:2px solid #ddd" onclick="rmDemoMove(-1)">← আগের ক্লাস</button>
+<button class="rm-btn rm-white" style="border:2px solid #ddd" onclick="rmDemoMove(1)">পরের ক্লাস →</button>
+<button class="rm-btn rm-green" onclick="rmClose('rmDemoModal');rmEnroll()">পুরো কোর্স পেতে এনরোল করুন</button></div>
+<div class="rm-plist" id="rmDemoList" style="margin-top:14px"></div>
+</div></div>
+<div class="rm-modal" id="rmGiftModal"><div class="rm-box" style="max-width:520px">
+<h3 style="margin-top:0">কাউকে উপহার দিন</h3>
+<label>কোর্স</label><select id="rmGiftCourse"></select>
+<label>যাকে উপহার দেবেন তার নাম</label><input id="rmGiftName" placeholder="নাম লিখুন"><div class="rm-err" id="rmGiftNameErr">নাম লিখুন।</div>
+<label>তার মোবাইল নম্বর</label><input id="rmGiftMobile" placeholder="01XXXXXXXXX"><div class="rm-err" id="rmGiftMobileErr">সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন।</div>
+<button class="rm-btn rm-green" style="width:100%" onclick="rmGiftSubmit()">উপহারের ভর্তি তৈরি করুন</button>
+<button class="rm-btn rm-white" style="width:100%;margin-top:10px;border:2px solid #ddd" onclick="rmClose('rmGiftModal')">বন্ধ করুন</button>
+</div></div>
+<div class="rm-modal" id="rmBkashModal"><div class="rm-box" style="max-width:560px">
+<h3 style="margin-top:0">bKash পেমেন্ট জমা দিন</h3>
+<div id="rmBkashInfo" style="background:#fdf0f5;border:2px solid #f3c2d8;border-radius:14px;padding:14px;margin-bottom:14px"></div>
+<label>কোর্স</label><select id="rmBkCourse" onchange="rmBkAmount()"></select>
+<label>পরিমাণ (টাকা)</label><input id="rmBkAmount" type="number">
+<label>যে নম্বর থেকে পাঠিয়েছেন</label><input id="rmBkPayer" placeholder="01XXXXXXXXX"><div class="rm-err" id="rmBkPayerErr">সঠিক মোবাইল নম্বর দিন।</div>
+<label>Transaction ID (TrxID)</label><input id="rmBkTrx" placeholder="যেমন: 9HX7K2LMNP"><div class="rm-err" id="rmBkTrxErr">Transaction ID লিখুন।</div>
+<label>পেমেন্টের স্ক্রিনশট (ঐচ্ছিক)</label><input id="rmBkShot" type="file" accept="image/*">
+<button class="rm-btn rm-green" style="width:100%" onclick="rmBkSubmit()">জমা দিন — Admin যাচাই করবেন</button>
+<p style="color:#667">জমা দেওয়ার পর অবস্থা Pending থাকবে; Admin যাচাই করে অনুমোদন দিলেই ক্লাস খুলবে এবং মেয়াদ শুরু হবে।</p>
+<button class="rm-btn rm-white" style="width:100%;border:2px solid #ddd" onclick="rmClose('rmBkashModal')">বন্ধ করুন</button>
+</div></div>
+<script>
+(function(){
+"use strict";
+function $(s){return document.querySelector(s)}
+function esc2(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function tk(n){return "৳"+bn(Number(n||0).toLocaleString("en-IN"))}
+function B(){return window.__rmBridge||{}} function db(){try{return B().getDB()}catch(e){return null}} function getPurchases(){return B().getPurchases?B().getPurchases():[]} function setPurchases(a){if(B().setPurchases)B().setPurchases(a)} function getSession(){return B().getSession?B().getSession():null} function save(){if(B().save)B().save()} function toast(m){if(B().toast)B().toast(m)} function openCheckout(id){if(B().openCheckout)B().openCheckout(id)} function requireLogin(x){return B().requireLogin?B().requireLogin(x):false}
+function settings(){var d=db();if(!d)return{};d.settings=d.settings||{};if(!d.settings.roadmap){d.settings.roadmap={offerOn:true,offerTitle:"স্পেশাল অফার",offerEnd:new Date(Date.now()+15*864e5).toISOString().slice(0,16),giftOn:true,expiryDays:180,fbGroupUrl:"",bkashType:"Personal"};try{save()}catch(e){}}return d.settings.roadmap}
+function courses(){var d=db();return (d&&d.courses||[]).filter(function(c){return !c.hidden})}
+function bundleCourse(){var cs=courses();return cs.find(function(c){return (c.bundleIds||[]).length})||cs.find(function(c){return /full/i.test(c.name||"")})||cs.find(function(c){return Number(c.price)>0})||cs[0]}
+function lectures(c){var out=[];(c.modules||[]).forEach(function(m){(m.lectures||[]).forEach(function(l){out.push({course:c,module:m.title||"",lec:l})})});return out}
+function demoList(){var out=[];courses().forEach(function(c){lectures(c).forEach(function(x){if(x.lec.free||x.lec.demo||x.lec.isFree)out.push(x)})});
+ if(!out.length){courses().forEach(function(c){var l=lectures(c);if(l.length)out.push(l[0])})}
+ var d=db();(d&&d.videos||[]).slice(0,4).forEach(function(v){out.push({course:{name:"ফ্রি লাইভ ক্লাস"},module:"",lec:{title:v.title,url:v.url||v.link||""}})});
+ return out.slice(0,12)}
+function remain(){var end=new Date(settings().offerEnd).getTime();var ms=Math.max(0,end-Date.now());var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);return bn(h)+":"+bn(String(m).padStart(2,"0"))+":"+bn(String(s).padStart(2,"0"))}
+window.rmClose=function(id){var e=document.getElementById(id);if(e)e.classList.remove("on");if(id==="rmDemoModal"){var p=$("#rmDemoPlayer");if(p)p.innerHTML=""}};
+window.rmEnroll=function(){var c=bundleCourse();if(c&&typeof openCheckout==="function")openCheckout(c.id)};
+function offerHtml(){var c=bundleCourse();if(!c||!settings().offerOn)return"";var price=Number(c.price||0),old=Number(c.oldPrice||0),saveAmt=Math.max(0,old-price),pct=old?Math.round(saveAmt/old*100):0;
+ var students=courses().reduce(function(a,x){return a+Number(x.students||0)},0);
+ var totalLec=courses().reduce(function(a,x){return a+lectures(x).length},0);
+ var ticks=(c.learn||c.features||[]).slice(0,5);if(!ticks.length)ticks=["সব লাইভ + রেকর্ডেড ক্লাস","নোট ও শিট","মক টেস্ট ও প্র্যাকটিস","রুটিন অনুযায়ী ক্লাস"];
+ return '<section class="rm-offer" id="rmOffer"><div class="rm-card">'
+ +'<span class="rm-badge">'+esc2(settings().offerTitle)+'</span> '+((c.bundleIds||[]).length?'<span class="rm-badge rm-bundle">বান্ডেল · '+bn((c.bundleIds.length+1))+'টি কোর্স একসাথে</span>':'')
+ +'<h2 style="margin:12px 0 4px;font-size:clamp(1.4rem,4vw,2rem)">'+esc2(c.name)+'</h2>'
+ +'<div>'+(students?bn(students.toLocaleString("en-IN"))+' জন এনরোল করেছে · ':'')+bn(totalLec)+'টি ক্লাস</div>'
+ +'<div style="margin-top:10px">অফার শেষ হতে বাকি</div><div class="rm-count" data-rm-count>'+remain()+'</div>'
+ +'<div><span class="rm-price">'+tk(price)+'</span>'+(old?'<span class="rm-old">'+tk(old)+'</span>':'')+'</div>'
+ +(saveAmt?'<span class="rm-save">আপনি বাঁচাচ্ছেন '+tk(saveAmt)+' ('+bn(pct)+'% ছাড়)</span>':'')
+ +'<div class="rm-row"><button class="rm-btn rm-green" onclick="rmEnroll()">এনরোল করুন</button>'
+ +'<button class="rm-btn rm-white" onclick="rmDemoOpen()">▶ ফ্রি ডেমো ক্লাস দেখুন</button>'
+ +(settings().giftOn?'<button class="rm-btn rm-ghost" onclick="rmGiftOpen()">কাউকে উপহার দিতে চান? উপহার দিন</button>':'')
+ +'<button class="rm-btn rm-ghost" onclick="rmBkashOpen()">bKash পেমেন্ট জমা দিন</button></div>'
+ +(c.couponCode?'<div style="margin-top:10px">কুপন কোড আছে? (ঐচ্ছিক) — <b>'+esc2(c.couponCode)+'</b> ব্যবহারে আরও '+tk(c.couponDiscount||0)+' ছাড়</div>':'')
+ +'<div style="margin-top:8px">একবার পেমেন্ট করলেই নির্ধারিত মেয়াদ ('+bn(settings().expiryDays)+' দিন) পর্যন্ত সব ক্লাস আপনার।</div>'
+ +'<h3 style="margin:18px 0 0">বান্ডেলের সাথে যা পাচ্ছেন</h3><ul class="rm-ticks">'+ticks.map(function(t){return "<li>"+esc2(t)+"</li>"}).join("")+'</ul>'
+ +'</div></section>'}
+function stickyHtml(){var c=bundleCourse();if(!c||!settings().offerOn)return"";return '<div class="rm-sticky" id="rmSticky"><div><b style="color:#ffd166;font-size:1.2rem">'+tk(c.price)+'</b> '+(c.oldPrice?'<s>'+tk(c.oldPrice)+'</s>':'')+'<div style="font-size:.85rem">বাকি <span data-rm-count>'+remain()+'</span></div></div><button class="rm-btn rm-green" onclick="rmEnroll()">এনরোল করুন</button></div>'}
+var demoIdx=0;
+function embed(url){url=String(url||"");var m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/)|youtu\.be\/)([\w-]{6,})/);if(m)return '<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/'+m[1]+'?rel=0" frameborder="0" allowfullscreen></iframe>';
+ if(/facebook\.com/.test(url))return '<iframe width="100%" height="100%" src="https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(url)+'&show_text=false" frameborder="0" allowfullscreen></iframe>';
+ if(/\.mp4($|\?)/.test(url))return '<video width="100%" height="100%" controls src="'+esc2(url)+'"></video>';
+ return '<div style="color:#fff;padding:30px;text-align:center">ভিডিও লিংক শীঘ্রই যোগ হবে</div>'}
+function demoRender(){var list=demoList();if(!list.length)return;demoIdx=Math.max(0,Math.min(demoIdx,list.length-1));var x=list[demoIdx];
+ $("#rmDemoTitle").textContent="ফ্রি ডেমো ক্লাস ("+bn(demoIdx+1)+"/"+bn(list.length)+")";
+ $("#rmDemoPlayer").innerHTML=embed(x.lec.url||x.lec.video||x.lec.link);
+ $("#rmDemoName").innerHTML='<span style="color:#b8860b;font-size:.9rem">'+esc2(x.course.name)+'</span><br>'+esc2(x.lec.title||"ডেমো ক্লাস");
+ $("#rmDemoList").innerHTML=list.map(function(y,i){return '<button class="'+(i===demoIdx?"on":"")+'" onclick="rmDemoGo('+i+')">'+esc2(y.course.name)+" — "+esc2(y.lec.title||"ক্লাস")+(i===demoIdx?' <b style="color:#0b9d5c">এখন চলছে</b>':'')+"</button>"}).join("")}
+window.rmDemoOpen=function(){demoIdx=0;$("#rmDemoModal").classList.add("on");demoRender()};
+window.rmDemoGo=function(i){demoIdx=i;demoRender()};
+window.rmDemoMove=function(d){demoIdx+=d;demoRender()};
+function fillCourseSelect(id){var s=document.getElementById(id);if(s)s.innerHTML=courses().filter(function(c){return Number(c.price)>0}).map(function(c){return '<option value="'+esc2(c.id)+'">'+esc2(c.name)+" — "+tk(c.price)+"</option>"}).join("")}
+window.rmGiftOpen=function(){fillCourseSelect("rmGiftCourse");$("#rmGiftModal").classList.add("on")};
+function bad(id,errId,on){var e=document.getElementById(id),r=document.getElementById(errId);if(e)e.classList.toggle("rm-bad",on);if(r)r.style.display=on?"block":"none";return !on}
+window.rmGiftSubmit=function(){var name=$("#rmGiftName").value.trim(),mob=$("#rmGiftMobile").value.replace(/\D/g,"").slice(-11);
+ var ok=bad("rmGiftName","rmGiftNameErr",!name)&bad("rmGiftMobile","rmGiftMobileErr",!/^01[3-9]\d{8}$/.test(mob));if(!ok)return;
+ var c=courses().find(function(x){return x.id===$("#rmGiftCourse").value});if(!c)return;
+ var buys=getPurchases();buys.push({orderId:"MDG"+Date.now().toString().slice(-8),status:"pending",gift:true,name:name,mobile:mob,courseId:c.id,courseName:c.name,total:Number(c.price||0),paid:0,due:Number(c.price||0),bundleIds:c.bundleIds||[],createdAt:new Date().toISOString()});setPurchases(buys);
+ rmClose("rmGiftModal");if(typeof toast==="function")toast("উপহারের ভর্তি তৈরি হয়েছে — bKash পেমেন্ট জমা দিলে Admin অনুমোদন দেবেন");rmBkashOpen(c.id)};
+window.rmBkAmount=function(){var c=courses().find(function(x){return x.id===$("#rmBkCourse").value});if(c)$("#rmBkAmount").value=Number(c.price||0)};
+window.rmBkashOpen=function(courseId){var d=db(),num=(d&&d.settings&&(d.settings.bkash||""))||"";
+ $("#rmBkashInfo").innerHTML=num?("স্যারের bKash নম্বর ("+esc2(settings().bkashType)+"): <b style='font-size:1.2rem'>"+esc2(num)+"</b><br>Send Money করে Transaction ID-টা নিচে জমা দিন।")
+ :"bKash নম্বর এখনো Admin থেকে বসানো হয়নি — WhatsApp-এ স্যারকে জিজ্ঞেস করুন, অথবা Admin প্যানেলের রোডম্যাপ ট্যাব থেকে নম্বর বসান।";
+ fillCourseSelect("rmBkCourse");if(courseId)$("#rmBkCourse").value=courseId;rmBkAmount();$("#rmBkashModal").classList.add("on")};
+window.rmBkSubmit=function(){var sess=(typeof getSession==="function")?getSession():null;
+ if(!sess){if(typeof requireLogin==="function")requireLogin({type:"course",id:$("#rmBkCourse").value});rmClose("rmBkashModal");return}
+ var payer=$("#rmBkPayer").value.replace(/\D/g,"").slice(-11),trx=$("#rmBkTrx").value.trim().toUpperCase();
+ var ok=bad("rmBkPayer","rmBkPayerErr",!/^01[3-9]\d{8}$/.test(payer))&bad("rmBkTrx","rmBkTrxErr",!trx);if(!ok)return;
+ var buys=getPurchases();
+ if(buys.some(function(p){return String(p.trxId||"").toUpperCase()===trx&&p.status!=="cancelled"})){bad("rmBkTrx","rmBkTrxErr",true);$("#rmBkTrxErr").textContent="এই Transaction ID আগেই জমা হয়েছে — একই লেনদেন দুইবার চলবে না।";return}
+ var c=courses().find(function(x){return x.id===$("#rmBkCourse").value});if(!c)return;
+ function finish(shot){buys.push({orderId:"MD"+Date.now().toString().slice(-8),status:"pending",paymentStatus:"pending",payMethod:"bKash Manual",mobile:sess.mobile,name:sess.name,courseId:c.id,courseName:c.name,total:Number($("#rmBkAmount").value||c.price||0),paid:0,due:Number($("#rmBkAmount").value||c.price||0),payerNumber:payer,trxId:trx,proof:shot||"",bundleIds:c.bundleIds||[],createdAt:new Date().toISOString()});setPurchases(buys);rmClose("rmBkashModal");if(typeof toast==="function")toast("পেমেন্ট জমা হয়েছে — Admin যাচাই করে অনুমোদন দিলে ক্লাস খুলবে")}
+ var f=$("#rmBkShot").files&&$("#rmBkShot").files[0];
+ if(f&&f.size<1500000){var r=new FileReader();r.onload=function(){finish(r.result)};r.onerror=function(){finish("")};r.readAsDataURL(f)}else finish("")};
+/* course-inside 5 tabs + expiry status, injected when detail/dashboard renders */
+function tabsHtml(){var d=db();var notices=(d&&d.notices||[]).slice(0,5);var sched=(d&&d.schedule||d&&d.routine||[]);
+ var c=bundleCourse();var mods=c?lectures(c):[];var subjects={};mods.forEach(function(x){subjects[x.module||c.name]=(subjects[x.module||c.name]||0)+1});
+ var sess=(typeof getSession==="function")?getSession():null;var mine=sess?getPurchases().filter(function(p){return p.mobile===sess.mobile&&p.type!=="book"}):[];
+ var exp=mine.map(function(p){return "<div>"+esc2(p.courseName)+" — অবস্থা: <b>"+esc2(p.status)+"</b>"+(p.access_expires_at?" · মেয়াদ শেষ: "+bn(p.access_expires_at.slice(0,10)):"")+(p.status==="expired"?' · <button class="rm-btn rm-green" style="padding:7px 16px" onclick="rmEnroll()">নবায়ন করুন</button>':"")+"</div>"}).join("");
+ return '<div id="rmCourseTabs"><div class="rm-tabs">'+["Subjects","Announcements","Routine","Exams","Facebook Group"].map(function(t,i){return '<button class="'+(i===0?"on":"")+'" onclick="rmTab(this,'+i+')">'+t+"</button>"}).join("")+"</div>"
+ +'<div class="rm-pane" data-rm-pane="0"><h3>Subjects</h3>'+Object.keys(subjects).map(function(k){return "<div>"+esc2(k)+" — "+bn(subjects[k])+"টি ক্লাস</div>"}).join("")+(exp?"<h4>আমার অ্যাক্সেস ও মেয়াদ</h4>"+exp:"")+"</div>"
+ +'<div class="rm-pane" data-rm-pane="1" style="display:none"><h3>Announcements</h3>'+(notices.length?notices.map(function(n){return "<div><b>"+esc2(n.title||"নোটিশ")+"</b> "+esc2(n.body||n.text||"")+"</div>"}).join(""):"নতুন ঘোষণা নেই")+"</div>"
+ +'<div class="rm-pane" data-rm-pane="2" style="display:none"><h3>Routine</h3>'+(sched.length?sched.map(function(r){return "<div>"+esc2(r.day||"")+" "+esc2(r.time||"")+" — "+esc2(r.title||r.subject||"ক্লাস")+"</div>"}).join(""):'রুটিন উপরের রুটিন সেকশনে দেখুন')+"</div>"
+ +'<div class="rm-pane" data-rm-pane="3" style="display:none"><h3>Exams</h3><p>পাবলিক এক্সাম ও মক টেস্ট ড্যাশবোর্ডে আছে।</p><button class="rm-btn rm-green" onclick="go(\'dashboard\')">ড্যাশবোর্ডে যান</button></div>'
+ +'<div class="rm-pane" data-rm-pane="4" style="display:none"><h3>Facebook Group</h3>'+(settings().fbGroupUrl?'<a class="rm-btn rm-green" target="_blank" rel="noopener" href="'+esc2(settings().fbGroupUrl)+'">গ্রুপে যোগ দিন</a>':"গ্রুপের লিংক Admin থেকে বসানো হলে এখানে আসবে। ভর্তি অনুমোদনের পর স্যার প্রাইভেট গ্রুপে যোগ করবেন।")+"</div></div>"}
+window.rmTab=function(btn,i){btn.parentNode.querySelectorAll("button").forEach(function(b){b.classList.remove("on")});btn.classList.add("on");
+ document.querySelectorAll("[data-rm-pane]").forEach(function(p){p.style.display=Number(p.dataset.rmPane)===i?"":"none"})};
+/* admin roadmap tab */
+function adminInject(){var tabs=$("#adminTabs");if(!tabs||document.getElementById("rmAdminBtn"))return;
+ var b=document.createElement("button");b.id="rmAdminBtn";b.dataset.tab="roadmap";b.textContent="রোডম্যাপ / bKash যাচাই";b.onclick=function(){showTab("roadmap")};tabs.appendChild(b);
+ var body=document.querySelector(".admin-body");if(!body)return;var pane=document.createElement("div");pane.id="tab-roadmap";pane.style.display="none";body.appendChild(pane);rmAdminRender()}
+window.rmAdminRender=function(){var pane=document.getElementById("tab-roadmap");if(!pane)return;var s=settings(),d=db();
+ var pend=getPurchases().filter(function(p){return p.trxId||p.gift});
+ pane.innerHTML='<h3>রোডম্যাপ সেটিংস (PDF + ভিডিও)</h3>'
+ +'<label>অফারের নাম</label><input id="rmSetTitle" value="'+esc2(s.offerTitle)+'">'
+ +'<label>অফার শেষের তারিখ-সময়</label><input id="rmSetEnd" type="datetime-local" value="'+esc2(String(s.offerEnd).slice(0,16))+'">'
+ +'<label>কোর্সের মেয়াদ (দিন)</label><input id="rmSetExpiry" type="number" value="'+Number(s.expiryDays||180)+'">'
+ +'<label>bKash নম্বর</label><input id="rmSetBkash" value="'+esc2((d.settings&&d.settings.bkash)||"")+'" placeholder="01XXXXXXXXX">'
+ +'<label>bKash অ্যাকাউন্ট ধরন</label><input id="rmSetBkType" value="'+esc2(s.bkashType||"Personal")+'">'
+ +'<label>Facebook Group লিংক</label><input id="rmSetFb" value="'+esc2(s.fbGroupUrl||"")+'">'
+ +'<label><input type="checkbox" id="rmSetOffer" '+(s.offerOn?"checked":"")+'> অফার কার্ড + sticky বার চালু</label><br>'
+ +'<label><input type="checkbox" id="rmSetGift" '+(s.giftOn?"checked":"")+'> উপহার অপশন চালু</label><br>'
+ +'<button class="rm-btn rm-green" onclick="rmAdminSave()">সেভ করুন</button>'
+ +'<h3 style="margin-top:24px">bKash / উপহার পেমেন্ট যাচাই</h3>'
+ +(pend.length?pend.map(function(p){return '<div style="border:2px solid #e3e8ef;border-radius:14px;padding:14px;margin:10px 0"><b>'+esc2(p.courseName)+"</b> · "+esc2(p.name||"")+" · "+esc2(p.mobile||"")+"<br>টাকা: "+tk(p.total)+(p.trxId?" · TrxID: <b>"+esc2(p.trxId)+"</b> · পাঠিয়েছেন: "+esc2(p.payerNumber||""):"")+(p.gift?" · উপহার":"")+"<br>অবস্থা: <b>"+esc2(p.status)+"</b>"+(p.access_expires_at?" · মেয়াদ শেষ: "+esc2(p.access_expires_at.slice(0,10)):"")+(p.proof?'<br><img src="'+p.proof+'" style="max-width:260px;border-radius:10px">':"")
+ +'<div class="rm-row"><button class="rm-btn rm-green" onclick="rmApprove(\''+p.orderId+'\')">Approved — ক্লাস খুলুন</button>'
+ +'<button class="rm-btn rm-white" style="border:2px solid #d92d20;color:#d92d20" onclick="rmReject(\''+p.orderId+'\',\'rejected\')">Rejected</button>'
+ +'<button class="rm-btn rm-white" style="border:2px solid #b8860b;color:#8a5a00" onclick="rmReject(\''+p.orderId+'\',\'needs_review\')">Needs Review</button>'
+ +'<button class="rm-btn rm-white" style="border:2px solid #ddd" onclick="rmExtend(\''+p.orderId+'\')">মেয়াদ বাড়ান</button></div></div>'}).join(""):"কোনো bKash জমা নেই")
+ +'<h3>Admin Logs</h3>'+((d.adminLogs||[]).slice(-10).reverse().map(function(l){return "<div>"+esc2(l.at||"")+" — "+esc2(l.action||"")+" "+esc2(l.target||"")+"</div>"}).join("")||"নেই")};
+function logAdmin(action,target){var d=db();if(!d)return;d.adminLogs=d.adminLogs||[];d.adminLogs.push({at:new Date().toISOString(),action:action,target:target});try{save()}catch(e){}}
+window.rmAdminSave=function(){var s=settings(),d=db();s.offerTitle=$("#rmSetTitle").value;s.offerEnd=$("#rmSetEnd").value;s.expiryDays=Number($("#rmSetExpiry").value||180);s.bkashType=$("#rmSetBkType").value;s.fbGroupUrl=$("#rmSetFb").value;s.offerOn=$("#rmSetOffer").checked;s.giftOn=$("#rmSetGift").checked;if(d)d.settings.bkash=$("#rmSetBkash").value.trim();try{save()}catch(e){}logAdmin("roadmap-settings","");if(typeof toast==="function")toast("রোডম্যাপ সেটিংস সেভ হয়েছে");mount(true)};
+window.rmApprove=function(orderId){var buys=getPurchases(),p=buys.find(function(x){return x.orderId===orderId});if(!p)return;
+ p.status="accepted";p.paymentStatus="approved";p.paid=Number(p.total||0);p.due=0;p.access_start=new Date().toISOString();
+ p.access_expires_at=new Date(Date.now()+Number(settings().expiryDays||180)*864e5).toISOString();setPurchases(buys);logAdmin("payment-approved",orderId);rmAdminRender();if(typeof toast==="function")toast("অনুমোদন হয়েছে — মেয়াদসহ ক্লাস খুলেছে")};
+window.rmReject=function(orderId,st){var reason=prompt("শিক্ষার্থীকে জানানোর কারণ লিখুন:","তথ্য মেলেনি");var buys=getPurchases(),p=buys.find(function(x){return x.orderId===orderId});if(!p)return;p.status=st;p.paymentStatus=st;p.rejectReason=reason||"";setPurchases(buys);logAdmin("payment-"+st,orderId);rmAdminRender()};
+window.rmExtend=function(orderId){var days=Number(prompt("কত দিন বাড়াবেন?","30")||0);if(!days)return;var buys=getPurchases(),p=buys.find(function(x){return x.orderId===orderId});if(!p)return;
+ var base=p.access_expires_at&&new Date(p.access_expires_at)>new Date()?new Date(p.access_expires_at):new Date();p.access_expires_at=new Date(base.getTime()+days*864e5).toISOString();if(p.status==="expired")p.status="accepted";setPurchases(buys);logAdmin("expiry-extended-"+days+"d",orderId);rmAdminRender()};
+/* wrap acceptOrder + showTab */
+if(typeof window.acceptOrder==="function"&&!window.acceptOrder._rm){var _acc=window.acceptOrder;window.acceptOrder=function(orderId){_acc(orderId);var buys=getPurchases(),p=buys.find(function(x){return x.orderId===orderId});if(p&&p.status==="accepted"&&!p.access_expires_at){p.access_start=new Date().toISOString();p.access_expires_at=new Date(Date.now()+Number(settings().expiryDays||180)*864e5).toISOString();setPurchases(buys);logAdmin("order-accepted",orderId)}};window.acceptOrder._rm=1}
+if(typeof window.showTab==="function"&&!window.showTab._rm){var _st=window.showTab;window.showTab=function(t){_st(t);var pane=document.getElementById("tab-roadmap");if(pane)pane.style.display=t==="roadmap"?"":"none";if(t==="roadmap")rmAdminRender()};window.showTab._rm=1}
+function expireSweep(){var buys=getPurchases(),ch=false;buys.forEach(function(p){if(p.access_expires_at&&new Date(p.access_expires_at)<=new Date()&&p.status==="accepted"){p.status="expired";ch=true}});if(ch)setPurchases(buys)}
+function mount(force){settings();expireSweep();
+ var home=document.getElementById("view-home");
+ if(home&&(!document.getElementById("rmOffer")||force)){var old=document.getElementById("rmOffer");if(old)old.remove();var hero=home.querySelector(".hero");var wrap=document.createElement("div");wrap.innerHTML=offerHtml();if(wrap.firstChild){if(hero&&hero.nextSibling)home.insertBefore(wrap.firstChild,hero.nextSibling);else home.appendChild(wrap.firstChild)}}
+ if(!document.getElementById("rmSticky")||force){var os=document.getElementById("rmSticky");if(os)os.remove();var d2=document.createElement("div");d2.innerHTML=stickyHtml();if(d2.firstChild){document.body.appendChild(d2.firstChild);document.body.style.paddingBottom="76px"}}
+ if(!document.getElementById("rmWaBubble")){var b=document.createElement("a");b.id="rmWaBubble";b.className="rm-wa-bubble";var d3=db();var num="880"+String((d3&&d3.settings&&d3.settings.whatsapp)||"01996168942").replace(/\D/g,"").replace(/^880/,"").replace(/^0/,"");b.href="https://wa.me/"+num;b.target="_blank";b.rel="noopener";b.textContent="যেকোনো প্রয়োজনে যোগাযোগ করুন";document.body.appendChild(b)}
+ var detail=document.getElementById("detailWrap");
+ if(detail&&detail.innerHTML.trim()&&!detail.querySelector("#rmCourseTabs")){var t=document.createElement("div");t.innerHTML=tabsHtml();detail.appendChild(t.firstChild)}
+ var co=document.getElementById("checkoutWrap");
+ if(co&&co.innerHTML.trim()&&!co.querySelector("[data-rm-co-count]")){var cc=document.createElement("div");cc.setAttribute("data-rm-co-count","1");cc.style.cssText="text-align:center;font-weight:800;color:#b02a30;margin:10px 0";cc.innerHTML='অফার শেষ হতে বাকি <span data-rm-count>'+remain()+"</span>";co.insertBefore(cc,co.firstChild)}
+ adminInject()}
+setInterval(function(){document.querySelectorAll("[data-rm-count]").forEach(function(e){e.textContent=remain()});
+ var admin=document.getElementById("adminPanel");var st=document.getElementById("rmSticky");if(st)st.style.display=(admin&&admin.classList.contains("open"))?"none":""},1000);
+new MutationObserver(function(){mount(false)}).observe(document.body,{childList:true,subtree:true});
+mount(false);
 })();
 </script>
 </body>
