@@ -5300,7 +5300,6 @@ function mount(force){settings();expireSweep();
  var home=document.getElementById("view-home");
  if(home&&(!document.getElementById("rmOffer")||force)){var old=document.getElementById("rmOffer");if(old)old.remove();var hero=home.querySelector(".hero");var wrap=document.createElement("div");wrap.innerHTML=offerHtml();if(wrap.firstChild){if(hero&&hero.nextSibling)home.insertBefore(wrap.firstChild,hero.nextSibling);else home.appendChild(wrap.firstChild)}}
  if(!document.getElementById("rmSticky")||force){var os=document.getElementById("rmSticky");if(os)os.remove();var d2=document.createElement("div");d2.innerHTML=stickyHtml();if(d2.firstChild){document.body.appendChild(d2.firstChild);document.body.style.paddingBottom="76px"}}
- if(!document.getElementById("rmWaBubble")){var b=document.createElement("a");b.id="rmWaBubble";b.className="rm-wa-bubble";var d3=db();var num="880"+String((d3&&d3.settings&&d3.settings.whatsapp)||"01996168942").replace(/\D/g,"").replace(/^880/,"").replace(/^0/,"");b.href="https://wa.me/"+num;b.target="_blank";b.rel="noopener";b.textContent="যেকোনো প্রয়োজনে যোগাযোগ করুন";document.body.appendChild(b)}
  var detail=document.getElementById("detailWrap");
  if(detail&&detail.innerHTML.trim()&&!detail.querySelector("#rmCourseTabs")){var t=document.createElement("div");t.innerHTML=tabsHtml();detail.appendChild(t.firstChild)}
  var co=document.getElementById("checkoutWrap");
@@ -5564,5 +5563,147 @@ img{max-width:100%}
 }
 @media(max-width:640px){.rm-row .rm-btn{flex:1 1 100%!important}}
 </style>
+<!-- ===== Video layout 2026-12-20: quranpori bundle page order (Boss) ===== -->
+<style id="videolayout-20261220">
+/* WhatsApp text bubble removed completely, all devices (Boss) */
+.rm-wa-bubble{display:none!important}
+/* support = small round icon button above sticky bar, no floating text */
+.sup-widget{left:12px!important;bottom:84px!important;z-index:902!important}
+.sup-btn{width:48px!important;height:48px!important;padding:0!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center}
+.sup-btn svg{width:23px;height:23px}
+.wa-fab{width:50px!important;height:50px!important;right:12px!important;bottom:84px!important;z-index:902!important}
+/* 2. banner (hero becomes video-style banner card) */
+#view-home .hero{max-width:980px;margin:14px auto 0;border-radius:22px;overflow:hidden;min-height:0!important}
+#view-home .hero .wrap{padding-top:34px;padding-bottom:34px}
+#view-home .hero-btns{display:none!important}
+#view-home .hero h1{font-size:clamp(1.7rem,4.5vw,2.6rem)!important;line-height:1.28!important}
+#view-home .hero-note{margin-top:12px;font-size:.92rem}
+/* 3-4. trust line + bundle badge + headline above offer card */
+.vl-head{max-width:760px;margin:20px auto 0;padding:0 16px;text-align:center}
+.vl-trust{font-weight:800;font-size:1.05rem;opacity:.95}
+.vl-head .rm-bundle{margin:12px 0 4px;font-size:.95rem;padding:7px 18px}
+.vl-head h2{margin:10px 0 6px;font-size:clamp(1.55rem,4.5vw,2.3rem);line-height:1.3}
+.vl-desc{opacity:.85;margin:0 auto;max-width:620px;line-height:1.65}
+/* 5. offer card, video order, centered sales column */
+.rm-offer{max-width:760px!important;margin:20px auto!important}
+.rm-card{text-align:center}
+.rm-card .rm-badge{font-size:.95rem;padding:7px 20px}
+.vl-count-label{margin-top:16px;font-weight:700;opacity:.92}
+.vl-count-boxes{display:flex;gap:10px;justify-content:center;margin:10px 0 4px}
+.vl-count-boxes .vl-box{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.28);border-radius:14px;min-width:84px;padding:10px 8px}
+.vl-count-boxes .vl-num{font-size:1.9rem;font-weight:900;line-height:1.1;color:#ffd166}
+.vl-count-boxes .vl-unit{font-size:.82rem;opacity:.9}
+.rm-card .rm-price{font-size:2.6rem!important}
+.rm-card .rm-save{display:inline-block;margin:6px 0 4px}
+.vl-full{display:block!important;width:100%!important;text-align:center;padding:16px 20px!important;font-size:1.15rem!important;border-radius:999px!important;margin-top:14px;box-sizing:border-box}
+.vl-link{display:block;width:100%;background:none;border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:1rem;padding:10px 6px 2px;color:#ffd166;text-align:center}
+.vl-coupon{margin-top:12px;font-weight:700}
+.vl-life{margin-top:8px;opacity:.94}
+.rm-card .rm-ticks{text-align:left;max-width:520px;margin:12px auto 0}
+.rm-card .rm-ticks li{margin:8px 0;font-size:1.02rem}
+.rm-card h3.vl-ticks-h{margin:22px 0 0;font-size:1.2rem}
+.rm-compare{max-width:760px!important}
+/* demo modal like video: enroll CTA full width */
+#rmDemoModal .rm-row .rm-green{flex:1 1 100%!important;text-align:center;padding:15px!important;font-size:1.08rem}
+@media(max-width:640px){
+ #view-home .hero{margin:10px 12px 0;border-radius:18px}
+ #view-home .hero .wrap{padding-top:26px;padding-bottom:26px}
+ .vl-count-boxes .vl-box{min-width:0;flex:1;max-width:104px}
+ .vl-count-boxes .vl-num{font-size:1.55rem}
+ .rm-card .rm-price{font-size:2.2rem!important}
+ .sup-widget{bottom:78px!important}.wa-fab{bottom:78px!important}
+}
+</style>
+<script>
+(function(){
+"use strict";
+function bn(n){return String(n).replace(/[0-9]/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})}
+function db(){try{return window.__rmBridge.getDB()}catch(e){return null}}
+var busy=false;
+function killBubble(){var b=document.getElementById("rmWaBubble");if(b)b.remove()}
+function supportIcon(){var btn=document.querySelector(".sup-btn");
+ if(btn&&!btn.dataset.vl){btn.dataset.vl="1";btn.setAttribute("aria-label","সহযোগিতা প্রয়োজন?");btn.title="সহযোগিতা প্রয়োজন?";
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'}}
+function countBoxes(card){
+ var wrap=document.createElement("div");wrap.className="vl-count-boxes";
+ wrap.innerHTML='<div class="vl-box"><div class="vl-num" data-vl-h>০</div><div class="vl-unit">ঘণ্টা</div></div>'
+  +'<div class="vl-box"><div class="vl-num" data-vl-m>০০</div><div class="vl-unit">মিনিট</div></div>'
+  +'<div class="vl-box"><div class="vl-num" data-vl-s>০০</div><div class="vl-unit">সেকেন্ড</div></div>';
+ function tick(){var d=db();var end=d&&d.settings&&d.settings.roadmap?new Date(d.settings.roadmap.offerEnd).getTime():0;
+  var ms=Math.max(0,end-Date.now());var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+  var H=wrap.querySelector("[data-vl-h]"),M=wrap.querySelector("[data-vl-m]"),S=wrap.querySelector("[data-vl-s]");
+  if(H)H.textContent=bn(h);if(M)M.textContent=bn(String(m).padStart(2,"0"));if(S)S.textContent=bn(String(s).padStart(2,"0"))}
+ tick();setInterval(tick,1000);return wrap}
+function restructureOffer(home,offer){
+ if(offer.dataset.vl)return;var card=offer.querySelector(".rm-card");if(!card)return;offer.dataset.vl="1";
+ var kids=[].slice.call(card.children);
+ function find(fn){return kids.find(fn)}
+ var offerBadge=find(function(e){return e.classList.contains("rm-badge")&&!e.classList.contains("rm-bundle")});
+ var bundleBadge=find(function(e){return e.classList.contains("rm-bundle")});
+ var headline=find(function(e){return e.tagName==="H2"});
+ var trust=find(function(e){return /টি ক্লাস|এনরোল করেছে/.test(e.textContent)&&!e.querySelector(".rm-price")});
+ var countLabel=find(function(e){return /অফার শেষ হতে বাকি/.test(e.textContent)});
+ var oldCount=find(function(e){return e.classList.contains("rm-count")});
+ var price=find(function(e){return e.querySelector&&e.querySelector(".rm-price")});
+ var save=find(function(e){return e.classList.contains("rm-save")});
+ var row=find(function(e){return e.classList.contains("rm-row")});
+ var coupon=find(function(e){return /কুপন কোড আছে/.test(e.textContent)});
+ var life=find(function(e){return /একবার পেমেন্ট/.test(e.textContent)});
+ var ticksH=find(function(e){return e.tagName==="H3"});
+ var ticks=find(function(e){return e.classList.contains("rm-ticks")});
+ var btns=row?[].slice.call(row.querySelectorAll("button")):[];
+ var enroll=btns.find(function(b){return /এনরোল করুন/.test(b.textContent)});
+ var demo=btns.find(function(b){return /ডেমো ক্লাস দেখুন/.test(b.textContent)});
+ var gift=btns.find(function(b){return /উপহার/.test(b.textContent)});
+ var bkash=btns.find(function(b){return /bKash/.test(b.textContent)});
+ /* head block above card: trust -> bundle badge -> headline -> desc */
+ var head=document.createElement("section");head.className="vl-head";head.id="vlHead";
+ if(trust){trust.className="vl-trust";head.appendChild(trust)}
+ if(bundleBadge)head.appendChild(bundleBadge);
+ if(headline)head.appendChild(headline);
+ var d=db();var c=d?(d.courses||[]).find(function(x){return (x.bundleIds||[]).length}):null;
+ if(c&&c.desc){var p=document.createElement("p");p.className="vl-desc";p.textContent=c.desc;head.appendChild(p)}
+ home.insertBefore(head,offer);
+ /* card inner order like video */
+ card.innerHTML="";
+ if(offerBadge)card.appendChild(offerBadge);
+ if(countLabel){countLabel.className="vl-count-label";countLabel.removeAttribute("style");card.appendChild(countLabel)}
+ card.appendChild(countBoxes(card));
+ if(oldCount){oldCount.style.display="none";card.appendChild(oldCount)}
+ if(price)card.appendChild(price);
+ if(save){var sw=document.createElement("div");sw.appendChild(save);card.appendChild(sw)}
+ if(enroll){enroll.className="rm-btn rm-green vl-full";card.appendChild(enroll)}
+ if(coupon){coupon.className="vl-coupon";coupon.removeAttribute("style");card.appendChild(coupon)}
+ if(life){life.className="vl-life";life.removeAttribute("style");card.appendChild(life)}
+ if(gift){gift.className="vl-link";card.appendChild(gift)}
+ if(demo){demo.className="rm-btn rm-white vl-full";card.appendChild(demo)}
+ if(bkash){bkash.className="vl-link";card.appendChild(bkash)}
+ if(ticksH){ticksH.className="vl-ticks-h";ticksH.removeAttribute("style");card.appendChild(ticksH)}
+ if(ticks)card.appendChild(ticks);
+}
+function reorder(home){
+ var hero=home.querySelector(".hero"),head=document.getElementById("vlHead"),
+  offer=document.getElementById("rmOffer"),cmp=document.getElementById("rmCompare"),
+  courses=home.querySelector(".courses-sec"),routine=document.getElementById("homeRoutineSec"),
+  books=document.getElementById("booksSec"),reviews=home.querySelector(".reviews-sec"),
+  faq=document.getElementById("faqSec");
+ var want=[hero,head,offer,cmp,courses,routine,books,reviews,faq].filter(Boolean);
+ var kids=[].slice.call(home.children);
+ var rest=kids.filter(function(k){return want.indexOf(k)===-1});
+ var target=want.concat(rest);
+ var same=kids.length===target.length&&kids.every(function(k,i){return k===target[i]});
+ if(same)return;
+ target.forEach(function(k){home.appendChild(k)});
+}
+function run(){if(busy)return;busy=true;
+ try{killBubble();supportIcon();
+  var home=document.getElementById("view-home"),offer=document.getElementById("rmOffer");
+  if(home&&offer){restructureOffer(home,offer);reorder(home)}
+ }catch(e){}
+ busy=false}
+new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+run();setTimeout(run,600);setTimeout(run,2000);
+})();
+</script>
 </body>
 </html>
